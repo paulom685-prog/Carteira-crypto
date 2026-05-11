@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>CARTEIRA CRYPTO </title>
+    <title>OperaCrypto • Ganho de Capital + Permutas</title>
     <style>
         * {
             margin: 0;
@@ -20,14 +20,13 @@
         }
 
         .container {
-            max-width: 1280px;
+            max-width: 1480px;
             margin: 0 auto;
         }
 
-        /* header gourmet */
         .hero {
             text-align: center;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
         }
 
         .hero h1 {
@@ -42,20 +41,19 @@
 
         .hero p {
             color: #94A3B8;
-            font-size: 0.95rem;
-            margin-top: 8px;
-            font-weight: 400;
+            font-size: 0.9rem;
+            margin-top: 6px;
         }
 
-        /* cards com vidro e leveza */
         .glass-card {
-            background: rgba(30, 41, 59, 0.7);
+            background: rgba(30, 41, 59, 0.65);
             backdrop-filter: blur(4px);
             border-radius: 2rem;
             padding: 1.5rem;
             box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(71, 85, 105, 0.5);
-            transition: all 0.2s ease;
+            margin-bottom: 1.8rem;
+            transition: all 0.2s;
         }
 
         .grid-2col {
@@ -65,13 +63,12 @@
             margin-bottom: 1.8rem;
         }
 
-        /* formulário minimalista */
         .form-group {
             margin-bottom: 1.2rem;
         }
 
         label {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -117,14 +114,21 @@
             transform: scale(0.97);
         }
 
-        button.sell-btn {
+        button.sell-lot-btn, button.swap-execute-btn {
             background: linear-gradient(95deg, #F97316, #EF4444);
             box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);
-            padding: 8px 20px;
+            padding: 6px 16px;
             width: auto;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 600;
             color: white;
+        }
+
+        button.swap-execute-btn {
+            background: linear-gradient(95deg, #8B5CF6, #6D28D9);
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+            width: 100%;
+            padding: 12px;
         }
 
         button.danger-clear {
@@ -135,16 +139,8 @@
             width: auto;
             padding: 8px 20px;
             font-size: 0.8rem;
-            margin-top: 8px;
         }
 
-        .action-buttons {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        /* tabelas modernas e leves */
         .table-wrapper {
             overflow-x: auto;
             border-radius: 1.5rem;
@@ -169,7 +165,7 @@
         td {
             padding: 14px 8px 14px 0;
             border-bottom: 1px solid #1E2A3A;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
         }
 
@@ -209,7 +205,7 @@
             border-radius: 1.5rem;
             padding: 1rem 0.5rem;
             flex: 1;
-            min-width: 100px;
+            min-width: 110px;
             border: 1px solid #2D3A50;
         }
 
@@ -220,7 +216,7 @@
         }
 
         .stat-number {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 800;
             letter-spacing: -0.5px;
         }
@@ -245,43 +241,56 @@
             font-weight: 500;
             color: white;
             z-index: 1000;
-            transition: all 0.2s;
             box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
             pointer-events: none;
             font-size: 0.85rem;
         }
 
+        .lot-date {
+            font-size: 0.7rem;
+            color: #9CA3AF;
+            font-family: monospace;
+        }
+
+        .tax-badge {
+            background: rgba(250, 204, 21, 0.15);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #FBBF24;
+        }
+
+        .swap-preview {
+            background: #0F1729;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            border-left: 3px solid #8B5CF6;
+        }
+
         @media (max-width: 700px) {
-            body {
-                padding: 16px;
-            }
-            .grid-2col {
-                grid-template-columns: 1fr;
-            }
-            td, th {
-                font-size: 0.75rem;
-                padding-right: 6px;
-            }
-            .stat-number {
-                font-size: 1.2rem;
-            }
+            body { padding: 16px; }
+            .grid-2col { grid-template-columns: 1fr; }
+            th, td { font-size: 0.7rem; padding-right: 4px; }
+            .stat-number { font-size: 1.1rem; }
         }
     </style>
 </head>
 <body>
 <div class="container">
     <div class="hero">
-        <h1>✨ OperaCrypto • BRL</h1>
-        <p>Registre compras, realize vendas e acompanhe seus lucros reais em Real brasileiro</p>
-        <button class="danger-clear" id="clearAllDataBtn" style="margin-top: 18px;">🗑️  Reset completo</button>
+        <h1>🔄 OperaCrypto • Ganho de Capital + Permutas</h1>
+        <p>Compre, venda ou troque criptos (permuta) com apuração automática de imposto (15% sobre lucro)</p>
+        <button class="danger-clear" id="clearAllDataBtn" style="margin-top: 16px;">🗑️ Reset completo</button>
     </div>
 
     <div class="grid-2col">
-        <!-- card compra -->
         <div class="glass-card">
-            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">➕ Nova compra</h2>
+            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">➕ Nova compra (lote)</h2>
             <div class="form-group">
-                <label>📌 Ativo (BTC, ETH, SOL...)</label>
+                <label>📌 Ativo</label>
                 <input type="text" id="asset" placeholder="Ex: BTC" autocomplete="off">
             </div>
             <div class="form-group">
@@ -292,20 +301,23 @@
                 <label>📦 Quantidade</label>
                 <input type="number" id="qty" step="any" placeholder="0.00000000">
             </div>
-            <button id="buyBtn">✅ Registrar compra</button>
+            <button id="buyBtn">✅ Criar lote de compra</button>
         </div>
 
-        <!-- card estatísticas minimalista -->
         <div class="glass-card">
-            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📈 Resumo financeiro</h2>
+            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📈 Resumo fiscal</h2>
             <div class="stats-flex">
                 <div class="stat-brick">
-                    <h4>💵 Capital investido</h4>
+                    <h4>💵 Capital aplicado (aberto)</h4>
                     <div class="stat-number" id="total-invested">R$ 0,00</div>
                 </div>
                 <div class="stat-brick">
-                    <h4>🏆 Lucro realizado</h4>
+                    <h4>🏆 Lucro realizado bruto</h4>
                     <div class="stat-number" id="realized-profit">R$ 0,00</div>
+                </div>
+                <div class="stat-brick">
+                    <h4>💰 Imposto devido (15%)</h4>
+                    <div class="stat-number" id="total-tax-due">R$ 0,00</div>
                 </div>
                 <div class="stat-brick">
                     <h4>🔄 Vendas fechadas</h4>
@@ -315,71 +327,89 @@
         </div>
     </div>
 
-    <!-- CARTEIRA (sem preço atual e sem valorização) -->
-    <div class="glass-card" style="margin-bottom: 1.8rem;">
-        <h2 style="font-size: 1.3rem; margin-bottom: 0.5rem;">💼 Posições abertas</h2>
-        <p style="font-size: 0.7rem; color:#6C86A3; margin-bottom: 1rem;">✔️ Somente custo médio e quantidade, sem projeção de mercado</p>
+    <!-- CARD DE PERMUTA -->
+    <div class="glass-card">
+        <h2 style="font-size: 1.3rem; margin-bottom: 0.8rem;">🔄 Permuta (troca entre ativos)</h2>
+        <p style="font-size: 0.7rem; color:#6C86A3; margin-bottom: 1rem;">Venda um ativo (FIFO) e use o valor integral para comprar outro. O imposto é calculado sobre o lucro da venda.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+                <div class="form-group">
+                    <label>📤 Ativo de origem</label>
+                    <select id="swap-from-asset"></select>
+                </div>
+                <div class="form-group">
+                    <label>📉 Quantidade a permutar</label>
+                    <input type="number" id="swap-qty" step="any" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>💰 Preço de venda (R$ / unidade)</label>
+                    <input type="number" id="swap-sell-price" step="0.01" placeholder="Preço unitário">
+                </div>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label>📥 Ativo de destino</label>
+                    <input type="text" id="swap-to-asset" placeholder="Ex: ETH">
+                </div>
+                <div class="form-group">
+                    <label>💸 Preço de compra (R$ / unidade)</label>
+                    <input type="number" id="swap-buy-price" step="0.01" placeholder="Preço unitário">
+                </div>
+                <div class="form-group" id="swap-preview-area">
+                    <!-- preview aparece aqui -->
+                </div>
+            </div>
+        </div>
+        <button id="executeSwapBtn" class="swap-execute-btn">🔄 Executar permuta</button>
+        <div id="swap-feedback" style="margin-top: 0.8rem; font-size: 0.75rem; color:#A5B4FC;"></div>
+    </div>
+
+    <!-- LOTES ATIVOS -->
+    <div class="glass-card">
+        <h2 style="font-size: 1.3rem; margin-bottom: 0.5rem;">📋 Lotes ativos (cada compra é um lote)</h2>
         <div class="table-wrapper">
-            <table id="wallet-table">
-                <thead>
-                <tr>
-                    <th>Ativo</th>
-                    <th>Quantidade</th>
-                    <th>Preço médio (R$)</th>
-                    <th>Total pago (R$)</th>
-                    <th>Ações</th>
-                </tr>
-                </thead>
-                <tbody id="wallet-body"></tbody>
+            <table id="lots-table">
+                <thead><tr><th>Ativo</th><th>Quantidade</th><th>Preço custo (R$)</th><th>Investido (R$)</th><th>Data compra</th><th>Ação</th></tr></thead>
+                <tbody id="lots-body"></tbody>
             </table>
         </div>
     </div>
 
-    <!-- Histórico de vendas e lucros -->
+    <!-- HISTÓRICO DE VENDAS COM IMPOSTO -->
     <div class="glass-card">
-        <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📜 Histórico de realizações</h2>
+        <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📜 Relatório de vendas + permutas</h2>
         <div class="table-wrapper">
             <table id="history-table">
-                <thead>
-                <tr>
-                    <th>Ativo</th>
-                    <th>Preço venda (R$)</th>
-                    <th>Quantidade</th>
-                    <th>Lucro líquido</th>
-                    <th>ROI</th>
-                    <th>Data</th>
-                    <th></th>
-                </tr>
-                </thead>
+                <thead><tr><th>Ativo</th><th>Preço venda (R$)</th><th>Quantidade</th><th>Lucro (R$)</th><th>Imposto (15%)</th><th>ROI</th><th>Data</th><th></th></tr></thead>
                 <tbody id="history-body"></tbody>
             </table>
+        </div>
+        <div style="margin-top: 1rem; background: #0F1729; border-radius: 1rem; padding: 0.8rem; border-left: 4px solid #FBBF24;">
+            <small>📐 Imposto = 15% sobre lucro positivo. Permuta: venda FIFO do ativo origem + compra como novo lote do destino.</small>
         </div>
     </div>
 </div>
 
 <script>
-    // ---------- STORAGE KEYS ----------
-    const STORAGE_WALLET = 'crypto_wallet_real_v3';
-    const STORAGE_HISTORY = 'crypto_history_real_v3';
+    // ---------- Configuração fiscal ----------
+    const TAX_RATE = 0.15;
+    const STORAGE_LOTS = 'crypto_lots_tax_v2';
+    const STORAGE_SALES = 'crypto_sales_tax_v2';
 
-    let wallet = [];
-    let history = [];
+    let purchaseLots = [];   // cada lote: { id, asset, qtyRemaining, price, totalInvested, createdAt }
+    let salesHistory = [];
 
-    // helpers format
-    function formatBRL(value) {
-        return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    // Helpers
+    function formatBRL(v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function formatQty(v) {
+        if (v === 0) return '0';
+        if (v < 0.001) return v.toFixed(8).replace(/\.?0+$/, '');
+        if (v < 1) return v.toFixed(6).replace(/\.?0+$/, '');
+        return v.toFixed(4).replace(/\.?0+$/, '');
     }
-
-    function formatQty(value) {
-        if (value === 0) return '0';
-        if (value < 0.001) return value.toFixed(8).replace(/\.?0+$/, '');
-        if (value < 1) return value.toFixed(6).replace(/\.?0+$/, '');
-        return value.toFixed(4).replace(/\.?0+$/, '');
-    }
-
     function showMessage(msg, isError = false) {
-        let existingToast = document.querySelector('.alert-toast');
-        if(existingToast) existingToast.remove();
+        let t = document.querySelector('.alert-toast');
+        if(t) t.remove();
         const toast = document.createElement('div');
         toast.className = 'alert-toast';
         toast.style.background = isError ? '#2C1A1F' : '#0B2A1F';
@@ -389,289 +419,367 @@
         setTimeout(() => toast.remove(), 2800);
     }
 
-    // salvar e carregar
     function persist() {
-        localStorage.setItem(STORAGE_WALLET, JSON.stringify(wallet));
-        localStorage.setItem(STORAGE_HISTORY, JSON.stringify(history));
+        localStorage.setItem(STORAGE_LOTS, JSON.stringify(purchaseLots));
+        localStorage.setItem(STORAGE_SALES, JSON.stringify(salesHistory));
     }
 
     function loadFromStorage() {
-        const rawWallet = localStorage.getItem(STORAGE_WALLET);
-        const rawHistory = localStorage.getItem(STORAGE_HISTORY);
-        if (rawWallet) wallet = JSON.parse(rawWallet);
-        if (rawHistory) history = JSON.parse(rawHistory);
-        // validação básica
-        if(!Array.isArray(wallet)) wallet = [];
-        if(!Array.isArray(history)) history = [];
-        // garantir que objetos antigos tenham os campos necessários
-        wallet = wallet.map(item => ({
-            id: item.id || Date.now() + Math.random(),
-            asset: item.asset,
-            price: typeof item.price === 'number' ? item.price : 0,
-            qty: typeof item.qty === 'number' ? item.qty : 0,
-            total: item.total || (item.price * item.qty)
-        })).filter(item => item.qty > 0 && item.price > 0);
+        const rawLots = localStorage.getItem(STORAGE_LOTS);
+        const rawSales = localStorage.getItem(STORAGE_SALES);
+        if (rawLots) purchaseLots = JSON.parse(rawLots);
+        if (rawSales) salesHistory = JSON.parse(rawSales);
+        if (!Array.isArray(purchaseLots)) purchaseLots = [];
+        if (!Array.isArray(salesHistory)) salesHistory = [];
+        purchaseLots = purchaseLots.filter(l => l.qtyRemaining > 0 && l.price > 0);
+        purchaseLots.forEach(lot => { lot.totalInvested = lot.price * lot.qtyRemaining; if (!lot.createdAt) lot.createdAt = new Date().toISOString(); });
     }
 
-    // renderização geral
-    function render() {
-        renderWalletTable();
-        renderHistoryTable();
-        updateStats();
+    function calcTotalInvestedOpen() { return purchaseLots.reduce((acc, l) => acc + (l.price * l.qtyRemaining), 0); }
+    function calcRealizedProfit() { return salesHistory.reduce((acc, s) => acc + s.profit, 0); }
+    function calcTotalTaxDue() { return salesHistory.reduce((acc, s) => acc + (s.tax || 0), 0); }
+
+    function updateStats() {
+        document.getElementById('total-invested').innerHTML = `R$ ${formatBRL(calcTotalInvestedOpen())}`;
+        const profit = calcRealizedProfit();
+        const profitSpan = document.getElementById('realized-profit');
+        profitSpan.innerHTML = `${profit >= 0 ? '+' : '-'} R$ ${formatBRL(Math.abs(profit))}`;
+        profitSpan.style.color = profit >= 0 ? '#4ADE80' : '#F87171';
+        document.getElementById('total-tax-due').innerHTML = `R$ ${formatBRL(calcTotalTaxDue())}`;
+        document.getElementById('total-sales-count').innerHTML = salesHistory.length;
     }
 
-    function renderWalletTable() {
-        const tbody = document.getElementById('wallet-body');
-        if (!wallet.length) {
-            tbody.innerHTML = `<tr><td colspan="5" class="empty-message">📭 Nenhum ativo na carteira. Faça uma compra!</td></tr>`;
+    // VENDA FIFO PARA UM ATIVO (retorna revenue total e registra vendas individuais no histórico)
+    function sellFromAssetFIFO(asset, qtyToSell, sellPricePerUnit) {
+        if (qtyToSell <= 0) return { success: false, revenue: 0, message: "Quantidade inválida" };
+        let remainingQty = qtyToSell;
+        let totalRevenue = 0;
+        // ordenar lotes do mais antigo para o mais novo
+        const assetLots = purchaseLots.filter(l => l.asset === asset).sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt));
+        let totalAvailable = assetLots.reduce((sum, l) => sum + l.qtyRemaining, 0);
+        if (totalAvailable < qtyToSell - 0.00000001) return { success: false, revenue: 0, message: `Saldo insuficiente de ${asset}. Disponível: ${formatQty(totalAvailable)}` };
+
+        const soldRecords = [];
+        for (let lot of assetLots) {
+            if (remainingQty <= 0.00000001) break;
+            const sellFromLot = Math.min(lot.qtyRemaining, remainingQty);
+            if (sellFromLot <= 0) continue;
+            const costBasis = lot.price * sellFromLot;
+            const revenue = sellPricePerUnit * sellFromLot;
+            const profit = revenue - costBasis;
+            const tax = profit > 0 ? profit * TAX_RATE : 0;
+            const roi = costBasis > 0 ? (profit / costBasis) * 100 : 0;
+
+            // atualizar lote
+            lot.qtyRemaining -= sellFromLot;
+            if (lot.qtyRemaining < 0.00000001) {
+                const idx = purchaseLots.findIndex(l => l.id === lot.id);
+                if (idx !== -1) purchaseLots.splice(idx, 1);
+            } else {
+                lot.totalInvested = lot.price * lot.qtyRemaining;
+            }
+
+            const saleRecord = {
+                id: Date.now() + Math.random() * 10000 + soldRecords.length,
+                asset: asset,
+                sellPrice: sellPricePerUnit,
+                quantity: sellFromLot,
+                profit: profit,
+                tax: tax,
+                roi: roi,
+                date: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+                isSwap: true,
+                originalLotId: lot.id
+            };
+            salesHistory.unshift(saleRecord);
+            soldRecords.push(saleRecord);
+            totalRevenue += revenue;
+            remainingQty -= sellFromLot;
+        }
+        if (remainingQty > 0.00000001) return { success: false, revenue: 0, message: "Erro FIFO: quantidade residual não processada" };
+        return { success: true, revenue: totalRevenue, records: soldRecords };
+    }
+
+    // COMPRA: criar lote destino
+    function createDestinationLot(asset, price, quantity, swapRef = null) {
+        if (quantity <= 0 || price <= 0) return null;
+        const newLot = {
+            id: Date.now() + Math.random() * 10000,
+            asset: asset.toUpperCase(),
+            qtyRemaining: quantity,
+            price: price,
+            totalInvested: price * quantity,
+            createdAt: new Date().toISOString(),
+            swapOrigin: swapRef
+        };
+        purchaseLots.push(newLot);
+        return newLot;
+    }
+
+    // Atualizar dropdown de ativos para permuta
+    function updateSwapAssetDropdown() {
+        const select = document.getElementById('swap-from-asset');
+        const assetsMap = new Map();
+        purchaseLots.forEach(lot => {
+            const existing = assetsMap.get(lot.asset) || 0;
+            assetsMap.set(lot.asset, existing + lot.qtyRemaining);
+        });
+        const sortedAssets = Array.from(assetsMap.keys()).sort();
+        select.innerHTML = '<option value="">-- Selecione --</option>';
+        sortedAssets.forEach(asset => {
+            const totalQty = assetsMap.get(asset);
+            select.innerHTML += `<option value="${asset}">${asset} (${formatQty(totalQty)} disponível)</option>`;
+        });
+        // evento preview
+        attachSwapPreview();
+    }
+
+    function attachSwapPreview() {
+        const fromAsset = document.getElementById('swap-from-asset');
+        const qtyInput = document.getElementById('swap-qty');
+        const sellPriceInput = document.getElementById('swap-sell-price');
+        const toAssetInput = document.getElementById('swap-to-asset');
+        const buyPriceInput = document.getElementById('swap-buy-price');
+        const previewDiv = document.getElementById('swap-preview-area');
+        const feedbackSpan = document.getElementById('swap-feedback');
+
+        function updatePreview() {
+            const asset = fromAsset.value;
+            let qty = parseFloat(qtyInput.value);
+            const sellPrice = parseFloat(sellPriceInput.value);
+            const toAsset = toAssetInput.value.trim().toUpperCase();
+            const buyPrice = parseFloat(buyPriceInput.value);
+            
+            if (!asset || isNaN(qty) || qty <= 0 || isNaN(sellPrice) || sellPrice <= 0 || !toAsset || isNaN(buyPrice) || buyPrice <= 0) {
+                previewDiv.innerHTML = '<div class="swap-preview" style="color:#6C86A3;">👈 Preencha todos os campos para prévia</div>';
+                feedbackSpan.innerHTML = '';
+                return;
+            }
+            // verificar saldo
+            let totalAvailable = 0;
+            purchaseLots.filter(l => l.asset === asset).forEach(l => totalAvailable += l.qtyRemaining);
+            if (qty > totalAvailable + 0.00000001) {
+                previewDiv.innerHTML = `<div class="swap-preview" style="color:#F87171;">❌ Saldo insuficiente de ${asset}. Disponível: ${formatQty(totalAvailable)}</div>`;
+                return;
+            }
+            const revenue = qty * sellPrice;
+            const destQty = revenue / buyPrice;
+            previewDiv.innerHTML = `
+                <div class="swap-preview">
+                    📊 <strong>Prévia da permuta</strong><br>
+                    🔄 Venda: ${formatQty(qty)} ${asset} @ R$ ${formatBRL(sellPrice)} = <strong>R$ ${formatBRL(revenue)}</strong><br>
+                    ➡️ Compra: ~${formatQty(destQty)} ${toAsset} @ R$ ${formatBRL(buyPrice)}<br>
+                    💰 Imposto estimado (se lucro positivo): 15% sobre o ganho da venda.
+                </div>
+            `;
+        }
+        fromAsset.addEventListener('change', updatePreview);
+        qtyInput.addEventListener('input', updatePreview);
+        sellPriceInput.addEventListener('input', updatePreview);
+        toAssetInput.addEventListener('input', updatePreview);
+        buyPriceInput.addEventListener('input', updatePreview);
+        updatePreview();
+    }
+
+    // Executar permuta
+    async function executeSwap() {
+        const fromAsset = document.getElementById('swap-from-asset').value;
+        const qtyRaw = document.getElementById('swap-qty').value;
+        const sellPriceRaw = document.getElementById('swap-sell-price').value;
+        const toAssetRaw = document.getElementById('swap-to-asset').value;
+        const buyPriceRaw = document.getElementById('swap-buy-price').value;
+
+        if (!fromAsset) { showMessage("Selecione o ativo de origem", true); return; }
+        const qty = parseFloat(qtyRaw);
+        const sellPrice = parseFloat(sellPriceRaw);
+        const toAsset = toAssetRaw.trim().toUpperCase();
+        const buyPrice = parseFloat(buyPriceRaw);
+        if (isNaN(qty) || qty <= 0) { showMessage("Quantidade a permutar inválida", true); return; }
+        if (isNaN(sellPrice) || sellPrice <= 0) { showMessage("Preço de venda inválido", true); return; }
+        if (!toAsset) { showMessage("Informe o ativo de destino", true); return; }
+        if (isNaN(buyPrice) || buyPrice <= 0) { showMessage("Preço de compra do destino inválido", true); return; }
+
+        // Checar saldo disponível total (FIFO depois)
+        let totalAvailable = 0;
+        purchaseLots.filter(l => l.asset === fromAsset).forEach(l => totalAvailable += l.qtyRemaining);
+        if (totalAvailable < qty - 0.00000001) {
+            showMessage(`Saldo insuficiente de ${fromAsset}. Disponível: ${formatQty(totalAvailable)}`, true);
             return;
         }
 
+        const confirmMsg = `Confirmar permuta de ${formatQty(qty)} ${fromAsset} por ~${formatQty((qty*sellPrice)/buyPrice)} ${toAsset}?\nA venda será feita em FIFO e gerará imposto sobre eventual lucro.`;
+        if (!confirm(confirmMsg)) return;
+
+        // Processar venda FIFO
+        const sellResult = sellFromAssetFIFO(fromAsset, qty, sellPrice);
+        if (!sellResult.success) {
+            showMessage(`Erro na venda: ${sellResult.message}`, true);
+            return;
+        }
+        const totalRevenue = sellResult.revenue;
+        const destQuantity = totalRevenue / buyPrice;
+        if (destQuantity <= 0.00000001) {
+            showMessage(`Valor insuficiente para comprar qualquer quantidade de ${toAsset}`, true);
+            // reverter? não é possível reverter venda facilmente, mas avisamos.
+            return;
+        }
+        // Criar lote de destino
+        createDestinationLot(toAsset, buyPrice, destQuantity, `swap_${fromAsset}_${Date.now()}`);
+        persist();
+        renderAll();
+        showMessage(`✅ Permuta concluída: ${formatQty(qty)} ${fromAsset} → ${formatQty(destQuantity)} ${toAsset}. Impostos já registrados.`, false);
+        // limpar campos de permuta (opcional)
+        document.getElementById('swap-qty').value = '';
+        document.getElementById('swap-sell-price').value = '';
+        document.getElementById('swap-buy-price').value = '';
+        document.getElementById('swap-to-asset').value = '';
+        updateSwapAssetDropdown();
+    }
+
+    // Renderizar tabela de lotes
+    function renderLotsTable() {
+        const tbody = document.getElementById('lots-body');
+        if (!purchaseLots.length) {
+            tbody.innerHTML = `<tr><td colspan="6" class="empty-message">✨ Nenhum lote ativo. Crie compras ou realize permutas.</td></tr>`;
+            return;
+        }
         let html = '';
-        wallet.forEach(coin => {
-            html += `
-                <tr>
-                    <td><span class="asset-badge">${escapeHtml(coin.asset)}</span></td>
-                    <td>${formatQty(coin.qty)}</td>
-                    <td>R$ ${formatBRL(coin.price)}</td>
-                    <td>R$ ${formatBRL(coin.total)}</td>
-                    <td class="action-buttons">
-                        <button class="sell-btn" data-id="${coin.id}" data-action="sell" style="padding: 6px 16px;">💰 Vender</button>
-                    </td>
-                </tr>
-            `;
+        purchaseLots.forEach(lot => {
+            html += `<tr>
+                <td><span class="asset-badge">${escapeHtml(lot.asset)}</span></td>
+                <td>${formatQty(lot.qtyRemaining)}</td>
+                <td>R$ ${formatBRL(lot.price)}</td>
+                <td>R$ ${formatBRL(lot.price * lot.qtyRemaining)}</td>
+                <td class="lot-date">${lot.createdAt ? new Date(lot.createdAt).toLocaleString('pt-BR') : '--'}</td>
+                <td><button class="sell-lot-btn" data-id="${lot.id}">💰 Vender</button></td>
+            </tr>`;
         });
         tbody.innerHTML = html;
-
-        // bind eventos para venda
-        document.querySelectorAll('.sell-btn[data-action="sell"]').forEach(btn => {
-            btn.removeEventListener('click', sellHandler);
-            btn.addEventListener('click', sellHandler);
+        document.querySelectorAll('.sell-lot-btn').forEach(btn => {
+            btn.removeEventListener('click', sellLotHandler);
+            btn.addEventListener('click', sellLotHandler);
         });
     }
 
-    function sellHandler(event) {
-        const btn = event.currentTarget;
-        const id = Number(btn.getAttribute('data-id'));
-        const assetObj = wallet.find(w => w.id === id);
-        if (!assetObj) return;
-
-        // modal personalizado usando prompt nativo mas com estilo melhor explicado
-        const sellPriceRaw = prompt(`💵 Venda de ${assetObj.asset}\nPreço de venda (R$):`, "");
-        if (sellPriceRaw === null) return;
+    // Venda direta de um lote específico (já existente)
+    async function sellLotHandler(e) {
+        const lotId = Number(e.currentTarget.getAttribute('data-id'));
+        const lot = purchaseLots.find(l => l.id === lotId);
+        if (!lot) return;
+        const sellPriceRaw = prompt(`💵 Vender ${lot.asset} (lote de ${formatQty(lot.qtyRemaining)} unidades)\nPreço de venda por unidade (R$):`);
+        if (!sellPriceRaw) return;
         let sellPrice = parseFloat(sellPriceRaw.replace(',', '.'));
-        if (isNaN(sellPrice) || sellPrice <= 0) {
-            showMessage("❌ Preço inválido. Digite um número positivo.", true);
-            return;
-        }
-
-        const maxQty = assetObj.qty;
-        const quantityRaw = prompt(`📊 Quantidade disponível: ${formatQty(maxQty)}\nQuantidade para vender:`, maxQty.toString());
-        if (quantityRaw === null) return;
-        let sellQty = parseFloat(quantityRaw.replace(',', '.'));
-        if (isNaN(sellQty) || sellQty <= 0 || sellQty > maxQty + 0.00000001) {
-            showMessage("❌ Quantidade inválida ou excede o saldo.", true);
-            return;
-        }
-
-        // arredondamento seguro
-        sellQty = Math.min(sellQty, maxQty);
-        const costBasis = assetObj.price * sellQty;
+        if (isNaN(sellPrice) || sellPrice <= 0) { showMessage("Preço inválido", true); return; }
+        let sellQty = parseFloat(prompt(`Quantidade (máx ${formatQty(lot.qtyRemaining)}):`, lot.qtyRemaining));
+        if (isNaN(sellQty) || sellQty <= 0 || sellQty > lot.qtyRemaining + 0.00000001) { showMessage("Quantidade inválida", true); return; }
+        sellQty = Math.min(sellQty, lot.qtyRemaining);
+        const costBasis = lot.price * sellQty;
         const revenue = sellPrice * sellQty;
         const profit = revenue - costBasis;
+        const tax = profit > 0 ? profit * TAX_RATE : 0;
         const roi = costBasis > 0 ? (profit / costBasis) * 100 : 0;
-
-        // registrar histórico
-        const historyItem = {
+        // atualizar ou remover lote
+        const newRemaining = lot.qtyRemaining - sellQty;
+        if (newRemaining < 0.00000001) {
+            const idx = purchaseLots.findIndex(l => l.id === lotId);
+            if (idx !== -1) purchaseLots.splice(idx, 1);
+        } else {
+            lot.qtyRemaining = newRemaining;
+            lot.totalInvested = lot.price * newRemaining;
+        }
+        const saleRecord = {
             id: Date.now(),
-            asset: assetObj.asset,
+            asset: lot.asset,
             sellPrice: sellPrice,
             quantity: sellQty,
             profit: profit,
+            tax: tax,
             roi: roi,
-            date: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
+            date: new Date().toLocaleString('pt-BR'),
+            isSwap: false
         };
-        history.unshift(historyItem);
-
-        // atualizar carteira
-        const newQty = assetObj.qty - sellQty;
-        if (newQty < 0.00000001) {
-            // remove completamente
-            const idx = wallet.findIndex(w => w.id === id);
-            if (idx !== -1) wallet.splice(idx, 1);
-        } else {
-            assetObj.qty = newQty;
-            assetObj.total = assetObj.price * newQty;
-        }
-
+        salesHistory.unshift(saleRecord);
         persist();
-        render();
-        const profitSymbol = profit >= 0 ? '✅ LUCRO' : '⚠️ PREJUÍZO';
-        showMessage(`${profitSymbol} • Venda de ${formatQty(sellQty)} ${assetObj.asset} por R$ ${formatBRL(sellPrice)} | Resultado: R$ ${formatBRL(Math.abs(profit))} (${profit >= 0 ? '+' : '-'}${Math.abs(roi).toFixed(2)}%)`);
+        renderAll();
+        showMessage(`Venda: ${formatQty(sellQty)} ${lot.asset} | ${profit>=0?'Lucro':'Prejuízo'} R$ ${formatBRL(Math.abs(profit))} | Imposto: R$ ${formatBRL(tax)}`);
     }
 
     function renderHistoryTable() {
         const tbody = document.getElementById('history-body');
-        if (!history.length) {
-            tbody.innerHTML = `<tr><td colspan="7" class="empty-message">📋 Nenhuma venda registrada ainda.</td></tr>`;
+        if (!salesHistory.length) {
+            tbody.innerHTML = `<tr><td colspan="8" class="empty-message">Nenhuma venda/permuta registrada</td></tr>`;
             return;
         }
-
         let html = '';
-        let cumulative = 0;
-        history.forEach(item => {
-            cumulative += item.profit;
-            const profitClass = item.profit >= 0 ? 'profit-pos' : 'profit-neg';
-            const sign = item.profit >= 0 ? '+' : '-';
-            html += `
-                <tr>
-                    <td><strong>${escapeHtml(item.asset)}</strong></td>
-                    <td>R$ ${formatBRL(item.sellPrice)}</td>
-                    <td>${formatQty(item.quantity)}</td>
-                    <td class="${profitClass}">${sign} R$ ${formatBRL(Math.abs(item.profit))}</td>
-                    <td class="${profitClass}">${item.roi >= 0 ? '+' : ''}${item.roi.toFixed(2)}%</td>
-                    <td style="font-size:0.75rem;">${item.date}</td>
-                    <td><button class="delete-history-btn" data-id="${item.id}" style="background: none; border:1px solid #475569; border-radius: 30px; width: auto; padding: 5px 12px; color:#CBD5E1;">🗑️</button></td>
-                </tr>
-            `;
+        let cumProfit = 0, cumTax = 0;
+        salesHistory.forEach(s => {
+            cumProfit += s.profit;
+            cumTax += s.tax;
+            const profitClass = s.profit >= 0 ? 'profit-pos' : 'profit-neg';
+            const sign = s.profit >= 0 ? '+' : '-';
+            html += `<tr>
+                <td><strong>${escapeHtml(s.asset)}</strong></td>
+                <td>R$ ${formatBRL(s.sellPrice)}</td>
+                <td>${formatQty(s.quantity)}</td>
+                <td class="${profitClass}">${sign} R$ ${formatBRL(Math.abs(s.profit))}</td>
+                <td><span class="tax-badge">R$ ${formatBRL(s.tax)}</span></td>
+                <td>${s.roi>=0?'+':''}${s.roi.toFixed(2)}%</td>
+                <td style="font-size:0.7rem;">${s.date}</td>
+                <td><button class="delete-sale-btn" data-id="${s.id}" style="background:none; border:1px solid #475569; border-radius:30px; padding:4px 12px;">🗑️</button></td>
+            </tr>`;
         });
-        // linha acumulada
-        const totalClass = cumulative >= 0 ? 'profit-pos' : 'profit-neg';
-        html += `
-            <tr style="background: rgba(56,189,248,0.05);">
-                <td colspan="3"><strong>📌 TOTAL REALIZADO</strong></td>
-                <td class="${totalClass}"><strong>${cumulative >= 0 ? '+' : '-'} R$ ${formatBRL(Math.abs(cumulative))}</strong></td>
-                <td colspan="3"></td>
-            </tr>
-        `;
+        html += `<tr style="background:rgba(251,191,36,0.08);"><td colspan="3"><strong>📌 ACUMULADO</strong></td>
+            <td class="${cumProfit>=0?'profit-pos':'profit-neg'}"><strong>${cumProfit>=0?'+':'-'} R$ ${formatBRL(Math.abs(cumProfit))}</strong></td>
+            <td><strong style="color:#FBBF24;">R$ ${formatBRL(cumTax)}</strong></td><td colspan="3"></td></tr>`;
         tbody.innerHTML = html;
-
-        // bind delete histórico
-        document.querySelectorAll('.delete-history-btn').forEach(btn => {
-            btn.removeEventListener('click', historyDeleteHandler);
-            btn.addEventListener('click', historyDeleteHandler);
-        });
-    }
-
-    function historyDeleteHandler(event) {
-        const btn = event.currentTarget;
-        const id = Number(btn.getAttribute('data-id'));
-        if (confirm("Remover esta venda do histórico permanentemente?")) {
-            history = history.filter(h => h.id !== id);
-            persist();
-            render();
-            showMessage("Item removido do histórico.", false);
-        }
-    }
-
-    function updateStats() {
-        const totalInvested = wallet.reduce((acc, coin) => acc + coin.total, 0);
-        const realizedTotal = history.reduce((acc, sale) => acc + sale.profit, 0);
-        const totalSales = history.length;
-
-        document.getElementById('total-invested').innerHTML = `R$ ${formatBRL(totalInvested)}`;
-        const profitSpan = document.getElementById('realized-profit');
-        profitSpan.innerHTML = `${realizedTotal >= 0 ? '+' : '-'} R$ ${formatBRL(Math.abs(realizedTotal))}`;
-        profitSpan.style.color = realizedTotal >= 0 ? '#4ADE80' : '#F87171';
-        document.getElementById('total-sales-count').innerHTML = totalSales;
-    }
-
-    // COMPRA
-    function buyAsset() {
-        const assetInput = document.getElementById('asset');
-        const priceInput = document.getElementById('buy-price');
-        const qtyInput = document.getElementById('qty');
-
-        let asset = assetInput.value.trim().toUpperCase();
-        if (!asset) {
-            showMessage("Informe o nome do ativo (ex: BTC)", true);
-            return;
-        }
-        const price = parseFloat(priceInput.value);
-        if (isNaN(price) || price <= 0) {
-            showMessage("Preço de compra deve ser maior que zero (R$)", true);
-            return;
-        }
-        let qty = parseFloat(qtyInput.value);
-        if (isNaN(qty) || qty <= 0) {
-            showMessage("Quantidade deve ser positiva", true);
-            return;
-        }
-
-        // precisão: evitar erros de floating
-        qty = parseFloat(qty.toFixed(10));
-        const totalPaid = price * qty;
-
-        const existingIndex = wallet.findIndex(item => item.asset === asset);
-        if (existingIndex !== -1) {
-            const old = wallet[existingIndex];
-            const newQty = old.qty + qty;
-            const newTotal = old.total + totalPaid;
-            const newAvgPrice = newTotal / newQty;
-            wallet[existingIndex] = {
-                ...old,
-                qty: newQty,
-                price: newAvgPrice,
-                total: newTotal
-            };
-        } else {
-            wallet.push({
-                id: Date.now() + Math.random() * 10000,
-                asset: asset,
-                price: price,
-                qty: qty,
-                total: totalPaid
+        document.querySelectorAll('.delete-sale-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = Number(btn.getAttribute('data-id'));
+                if (confirm("Remover esta venda do histórico? (não altera lotes)")) {
+                    salesHistory = salesHistory.filter(s => s.id !== id);
+                    persist(); renderAll();
+                }
             });
-        }
-
-        persist();
-        render();
-        clearBuyInputs();
-        showMessage(`✅ Compra realizada: ${formatQty(qty)} ${asset} por R$ ${formatBRL(price)} cada.`, false);
-    }
-
-    function clearBuyInputs() {
-        document.getElementById('asset').value = '';
-        document.getElementById('buy-price').value = '';
-        document.getElementById('qty').value = '';
-    }
-
-    function resetAllData() {
-        if (confirm("⚠️ Isso irá APAGAR toda a carteira e histórico de vendas. Não pode ser desfeito. Continuar?")) {
-            wallet = [];
-            history = [];
-            persist();
-            render();
-            showMessage("Todos os dados foram removidos com segurança.", false);
-        }
-    }
-
-    function escapeHtml(str) {
-        if (!str) return '';
-        return str.replace(/[&<>]/g, function(m) {
-            if (m === '&') return '&amp;';
-            if (m === '<') return '&lt;';
-            if (m === '>') return '&gt;';
-            return m;
         });
     }
 
-    // inicialização e listeners
+    function createPurchaseLot() {
+        let asset = document.getElementById('asset').value.trim().toUpperCase();
+        if (!asset) { showMessage("Ativo inválido", true); return; }
+        const price = parseFloat(document.getElementById('buy-price').value);
+        let qty = parseFloat(document.getElementById('qty').value);
+        if (isNaN(price) || price <= 0 || isNaN(qty) || qty <= 0) { showMessage("Preço/quantidade inválidos", true); return; }
+        qty = parseFloat(qty.toFixed(10));
+        const newLot = { id: Date.now() + Math.random()*10000, asset, qtyRemaining: qty, price, totalInvested: price * qty, createdAt: new Date().toISOString() };
+        purchaseLots.push(newLot);
+        persist(); renderAll();
+        document.getElementById('asset').value = ''; document.getElementById('buy-price').value = ''; document.getElementById('qty').value = '';
+        showMessage(`Lote criado: ${formatQty(qty)} ${asset} @ R$ ${formatBRL(price)}`);
+    }
+
+    function resetAll() {
+        if (confirm("Apagar todos os dados?")) { purchaseLots = []; salesHistory = []; persist(); renderAll(); showMessage("Reset completo"); }
+    }
+
+    function renderAll() {
+        updateSwapAssetDropdown();
+        renderLotsTable();
+        renderHistoryTable();
+        updateStats();
+    }
+
     function init() {
         loadFromStorage();
-        render();
-        document.getElementById('buyBtn').addEventListener('click', buyAsset);
-        const clearBtn = document.getElementById('clearAllDataBtn');
-        if (clearBtn) clearBtn.addEventListener('click', resetAllData);
-        // Enter nos campos
-        const assetF = document.getElementById('asset');
-        const priceF = document.getElementById('buy-price');
-        const qtyF = document.getElementById('qty');
-        assetF.addEventListener('keypress', (e) => { if(e.key === 'Enter') priceF.focus(); });
-        priceF.addEventListener('keypress', (e) => { if(e.key === 'Enter') qtyF.focus(); });
-        qtyF.addEventListener('keypress', (e) => { if(e.key === 'Enter') buyAsset(); });
+        renderAll();
+        document.getElementById('buyBtn').addEventListener('click', createPurchaseLot);
+        document.getElementById('clearAllDataBtn').addEventListener('click', resetAll);
+        document.getElementById('executeSwapBtn').addEventListener('click', executeSwap);
+        const assetF = document.getElementById('asset'), priceF = document.getElementById('buy-price'), qtyF = document.getElementById('qty');
+        assetF.addEventListener('keypress', e => { if(e.key==='Enter') priceF.focus(); });
+        priceF.addEventListener('keypress', e => { if(e.key==='Enter') qtyF.focus(); });
+        qtyF.addEventListener('keypress', e => { if(e.key==='Enter') createPurchaseLot(); });
     }
-
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m]; }); }
     init();
 </script>
 </body>

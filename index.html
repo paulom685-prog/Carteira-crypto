@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>OperaCrypto • Ganho de Capital + Permutas</title>
+    <title>OperaCrypto • Ganho de Capital + Permutas + Lucro Líquido</title>
     <style>
         * {
             margin: 0;
@@ -281,8 +281,8 @@
 <body>
 <div class="container">
     <div class="hero">
-        <h1>🔄 OperaCrypto • Ganho de Capital + Permutas</h1>
-        <p>Compre, venda ou troque criptos (permuta) com apuração automática de imposto (15% sobre lucro)</p>
+        <h1>📊 OperaCrypto • Lucro Bruto, Imposto e Lucro Líquido</h1>
+        <p>Compre, venda ou permute criptos. Apuração completa: ganho de capital (15%) e lucro líquido após IR.</p>
         <button class="danger-clear" id="clearAllDataBtn" style="margin-top: 16px;">🗑️ Reset completo</button>
     </div>
 
@@ -305,7 +305,7 @@
         </div>
 
         <div class="glass-card">
-            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📈 Resumo fiscal</h2>
+            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📈 Resumo fiscal completo</h2>
             <div class="stats-flex">
                 <div class="stat-brick">
                     <h4>💵 Capital aplicado (aberto)</h4>
@@ -320,6 +320,10 @@
                     <div class="stat-number" id="total-tax-due">R$ 0,00</div>
                 </div>
                 <div class="stat-brick">
+                    <h4>📊 Lucro líquido (após IR)</h4>
+                    <div class="stat-number" id="net-profit">R$ 0,00</div>
+                </div>
+                <div class="stat-brick">
                     <h4>🔄 Vendas fechadas</h4>
                     <div class="stat-number" id="total-sales-count">0</div>
                 </div>
@@ -330,7 +334,7 @@
     <!-- CARD DE PERMUTA -->
     <div class="glass-card">
         <h2 style="font-size: 1.3rem; margin-bottom: 0.8rem;">🔄 Permuta (troca entre ativos)</h2>
-        <p style="font-size: 0.7rem; color:#6C86A3; margin-bottom: 1rem;">Venda um ativo (FIFO) e use o valor integral para comprar outro. O imposto é calculado sobre o lucro da venda.</p>
+        <p style="font-size: 0.7rem; color:#6C86A3; margin-bottom: 1rem;">Venda um ativo (FIFO) e use o valor integral para comprar outro. O imposto é calculado sobre o lucro da venda, gerando lucro líquido real.</p>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
             <div>
                 <div class="form-group">
@@ -355,9 +359,7 @@
                     <label>💸 Preço de compra (R$ / unidade)</label>
                     <input type="number" id="swap-buy-price" step="0.01" placeholder="Preço unitário">
                 </div>
-                <div class="form-group" id="swap-preview-area">
-                    <!-- preview aparece aqui -->
-                </div>
+                <div class="form-group" id="swap-preview-area"></div>
             </div>
         </div>
         <button id="executeSwapBtn" class="swap-execute-btn">🔄 Executar permuta</button>
@@ -375,17 +377,29 @@
         </div>
     </div>
 
-    <!-- HISTÓRICO DE VENDAS COM IMPOSTO -->
+    <!-- HISTÓRICO DE VENDAS COM LUCRO BRUTO, IMPOSTO E LUCRO LÍQUIDO -->
     <div class="glass-card">
-        <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📜 Relatório de vendas + permutas</h2>
+        <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📜 Relatório de vendas + permutas (lucro líquido destacado)</h2>
         <div class="table-wrapper">
             <table id="history-table">
-                <thead><tr><th>Ativo</th><th>Preço venda (R$)</th><th>Quantidade</th><th>Lucro (R$)</th><th>Imposto (15%)</th><th>ROI</th><th>Data</th><th></th></tr></thead>
+                <thead>
+                    <tr>
+                        <th>Ativo</th>
+                        <th>Preço venda (R$)</th>
+                        <th>Quantidade</th>
+                        <th>Lucro bruto (R$)</th>
+                        <th>Imposto (15%)</th>
+                        <th>Lucro líquido (R$)</th>
+                        <th>ROI</th>
+                        <th>Data</th>
+                        <th></th>
+                    </tr>
+                </thead>
                 <tbody id="history-body"></tbody>
             </table>
         </div>
         <div style="margin-top: 1rem; background: #0F1729; border-radius: 1rem; padding: 0.8rem; border-left: 4px solid #FBBF24;">
-            <small>📐 Imposto = 15% sobre lucro positivo. Permuta: venda FIFO do ativo origem + compra como novo lote do destino.</small>
+            <small>📐 <strong>Lucro líquido</strong> = Lucro bruto − Imposto (15% apenas sobre lucro positivo). Prejuízos não geram imposto e são integralmente líquidos negativos.</small>
         </div>
     </div>
 </div>
@@ -393,11 +407,11 @@
 <script>
     // ---------- Configuração fiscal ----------
     const TAX_RATE = 0.15;
-    const STORAGE_LOTS = 'crypto_lots_tax_v2';
-    const STORAGE_SALES = 'crypto_sales_tax_v2';
+    const STORAGE_LOTS = 'crypto_lots_tax_v3';
+    const STORAGE_SALES = 'crypto_sales_tax_v3';
 
     let purchaseLots = [];   // cada lote: { id, asset, qtyRemaining, price, totalInvested, createdAt }
-    let salesHistory = [];
+    let salesHistory = [];    // { id, asset, sellPrice, quantity, profit, tax, netProfit, roi, date, isSwap }
 
     // Helpers
     function formatBRL(v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -433,11 +447,14 @@
         if (!Array.isArray(salesHistory)) salesHistory = [];
         purchaseLots = purchaseLots.filter(l => l.qtyRemaining > 0 && l.price > 0);
         purchaseLots.forEach(lot => { lot.totalInvested = lot.price * lot.qtyRemaining; if (!lot.createdAt) lot.createdAt = new Date().toISOString(); });
+        // Garantir campo netProfit para histórico antigo (backward compatibility)
+        salesHistory.forEach(s => { if (s.netProfit === undefined) s.netProfit = s.profit - (s.tax || 0); });
     }
 
     function calcTotalInvestedOpen() { return purchaseLots.reduce((acc, l) => acc + (l.price * l.qtyRemaining), 0); }
     function calcRealizedProfit() { return salesHistory.reduce((acc, s) => acc + s.profit, 0); }
     function calcTotalTaxDue() { return salesHistory.reduce((acc, s) => acc + (s.tax || 0), 0); }
+    function calcTotalNetProfit() { return salesHistory.reduce((acc, s) => acc + (s.netProfit || (s.profit - (s.tax || 0))), 0); }
 
     function updateStats() {
         document.getElementById('total-invested').innerHTML = `R$ ${formatBRL(calcTotalInvestedOpen())}`;
@@ -445,16 +462,20 @@
         const profitSpan = document.getElementById('realized-profit');
         profitSpan.innerHTML = `${profit >= 0 ? '+' : '-'} R$ ${formatBRL(Math.abs(profit))}`;
         profitSpan.style.color = profit >= 0 ? '#4ADE80' : '#F87171';
-        document.getElementById('total-tax-due').innerHTML = `R$ ${formatBRL(calcTotalTaxDue())}`;
+        const totalTax = calcTotalTaxDue();
+        document.getElementById('total-tax-due').innerHTML = `R$ ${formatBRL(totalTax)}`;
+        const netProfit = calcTotalNetProfit();
+        const netSpan = document.getElementById('net-profit');
+        netSpan.innerHTML = `${netProfit >= 0 ? '+' : '-'} R$ ${formatBRL(Math.abs(netProfit))}`;
+        netSpan.style.color = netProfit >= 0 ? '#4ADE80' : '#F87171';
         document.getElementById('total-sales-count').innerHTML = salesHistory.length;
     }
 
     // VENDA FIFO PARA UM ATIVO (retorna revenue total e registra vendas individuais no histórico)
-    function sellFromAssetFIFO(asset, qtyToSell, sellPricePerUnit) {
+    function sellFromAssetFIFO(asset, qtyToSell, sellPricePerUnit, isSwapOperation = true) {
         if (qtyToSell <= 0) return { success: false, revenue: 0, message: "Quantidade inválida" };
         let remainingQty = qtyToSell;
         let totalRevenue = 0;
-        // ordenar lotes do mais antigo para o mais novo
         const assetLots = purchaseLots.filter(l => l.asset === asset).sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt));
         let totalAvailable = assetLots.reduce((sum, l) => sum + l.qtyRemaining, 0);
         if (totalAvailable < qtyToSell - 0.00000001) return { success: false, revenue: 0, message: `Saldo insuficiente de ${asset}. Disponível: ${formatQty(totalAvailable)}` };
@@ -468,6 +489,7 @@
             const revenue = sellPricePerUnit * sellFromLot;
             const profit = revenue - costBasis;
             const tax = profit > 0 ? profit * TAX_RATE : 0;
+            const netProfit = profit - tax;
             const roi = costBasis > 0 ? (profit / costBasis) * 100 : 0;
 
             // atualizar lote
@@ -486,9 +508,10 @@
                 quantity: sellFromLot,
                 profit: profit,
                 tax: tax,
+                netProfit: netProfit,
                 roi: roi,
                 date: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
-                isSwap: true,
+                isSwap: isSwapOperation,
                 originalLotId: lot.id
             };
             salesHistory.unshift(saleRecord);
@@ -530,7 +553,6 @@
             const totalQty = assetsMap.get(asset);
             select.innerHTML += `<option value="${asset}">${asset} (${formatQty(totalQty)} disponível)</option>`;
         });
-        // evento preview
         attachSwapPreview();
     }
 
@@ -555,7 +577,6 @@
                 feedbackSpan.innerHTML = '';
                 return;
             }
-            // verificar saldo
             let totalAvailable = 0;
             purchaseLots.filter(l => l.asset === asset).forEach(l => totalAvailable += l.qtyRemaining);
             if (qty > totalAvailable + 0.00000001) {
@@ -569,7 +590,7 @@
                     📊 <strong>Prévia da permuta</strong><br>
                     🔄 Venda: ${formatQty(qty)} ${asset} @ R$ ${formatBRL(sellPrice)} = <strong>R$ ${formatBRL(revenue)}</strong><br>
                     ➡️ Compra: ~${formatQty(destQty)} ${toAsset} @ R$ ${formatBRL(buyPrice)}<br>
-                    💰 Imposto estimado (se lucro positivo): 15% sobre o ganho da venda.
+                    💰 Imposto estimado: 15% sobre o lucro da venda. Lucro líquido = lucro bruto - imposto.
                 </div>
             `;
         }
@@ -599,7 +620,6 @@
         if (!toAsset) { showMessage("Informe o ativo de destino", true); return; }
         if (isNaN(buyPrice) || buyPrice <= 0) { showMessage("Preço de compra do destino inválido", true); return; }
 
-        // Checar saldo disponível total (FIFO depois)
         let totalAvailable = 0;
         purchaseLots.filter(l => l.asset === fromAsset).forEach(l => totalAvailable += l.qtyRemaining);
         if (totalAvailable < qty - 0.00000001) {
@@ -607,11 +627,11 @@
             return;
         }
 
-        const confirmMsg = `Confirmar permuta de ${formatQty(qty)} ${fromAsset} por ~${formatQty((qty*sellPrice)/buyPrice)} ${toAsset}?\nA venda será feita em FIFO e gerará imposto sobre eventual lucro.`;
+        const destQtyEstimate = (qty * sellPrice) / buyPrice;
+        const confirmMsg = `Confirmar permuta de ${formatQty(qty)} ${fromAsset} por ~${formatQty(destQtyEstimate)} ${toAsset}?\nA venda será feita em FIFO, gerando imposto sobre lucro, e o destino será comprado como novo lote.`;
         if (!confirm(confirmMsg)) return;
 
-        // Processar venda FIFO
-        const sellResult = sellFromAssetFIFO(fromAsset, qty, sellPrice);
+        const sellResult = sellFromAssetFIFO(fromAsset, qty, sellPrice, true);
         if (!sellResult.success) {
             showMessage(`Erro na venda: ${sellResult.message}`, true);
             return;
@@ -620,15 +640,13 @@
         const destQuantity = totalRevenue / buyPrice;
         if (destQuantity <= 0.00000001) {
             showMessage(`Valor insuficiente para comprar qualquer quantidade de ${toAsset}`, true);
-            // reverter? não é possível reverter venda facilmente, mas avisamos.
             return;
         }
-        // Criar lote de destino
         createDestinationLot(toAsset, buyPrice, destQuantity, `swap_${fromAsset}_${Date.now()}`);
         persist();
         renderAll();
-        showMessage(`✅ Permuta concluída: ${formatQty(qty)} ${fromAsset} → ${formatQty(destQuantity)} ${toAsset}. Impostos já registrados.`, false);
-        // limpar campos de permuta (opcional)
+        const totalTaxGenerated = sellResult.records.reduce((acc, r) => acc + r.tax, 0);
+        showMessage(`✅ Permuta concluída: ${formatQty(qty)} ${fromAsset} → ${formatQty(destQuantity)} ${toAsset}. Imposto total gerado: R$ ${formatBRL(totalTaxGenerated)}. Lucro líquido das vendas: R$ ${formatBRL(sellResult.records.reduce((a,r)=>a+r.netProfit,0))}`, false);
         document.getElementById('swap-qty').value = '';
         document.getElementById('swap-sell-price').value = '';
         document.getElementById('swap-buy-price').value = '';
@@ -640,7 +658,7 @@
     function renderLotsTable() {
         const tbody = document.getElementById('lots-body');
         if (!purchaseLots.length) {
-            tbody.innerHTML = `<tr><td colspan="6" class="empty-message">✨ Nenhum lote ativo. Crie compras ou realize permutas.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" class="empty-message">✨ Nenhum lote ativo. Crie compras ou realize permutas.前线</tr>`;
             return;
         }
         let html = '';
@@ -661,7 +679,7 @@
         });
     }
 
-    // Venda direta de um lote específico (já existente)
+    // Venda direta de um lote específico
     async function sellLotHandler(e) {
         const lotId = Number(e.currentTarget.getAttribute('data-id'));
         const lot = purchaseLots.find(l => l.id === lotId);
@@ -677,6 +695,7 @@
         const revenue = sellPrice * sellQty;
         const profit = revenue - costBasis;
         const tax = profit > 0 ? profit * TAX_RATE : 0;
+        const netProfit = profit - tax;
         const roi = costBasis > 0 ? (profit / costBasis) * 100 : 0;
         // atualizar ou remover lote
         const newRemaining = lot.qtyRemaining - sellQty;
@@ -694,6 +713,7 @@
             quantity: sellQty,
             profit: profit,
             tax: tax,
+            netProfit: netProfit,
             roi: roi,
             date: new Date().toLocaleString('pt-BR'),
             isSwap: false
@@ -701,28 +721,32 @@
         salesHistory.unshift(saleRecord);
         persist();
         renderAll();
-        showMessage(`Venda: ${formatQty(sellQty)} ${lot.asset} | ${profit>=0?'Lucro':'Prejuízo'} R$ ${formatBRL(Math.abs(profit))} | Imposto: R$ ${formatBRL(tax)}`);
+        showMessage(`Venda: ${formatQty(sellQty)} ${lot.asset} | Lucro bruto R$ ${formatBRL(profit)} | Imposto R$ ${formatBRL(tax)} | Lucro líquido R$ ${formatBRL(netProfit)}`);
     }
 
     function renderHistoryTable() {
         const tbody = document.getElementById('history-body');
         if (!salesHistory.length) {
-            tbody.innerHTML = `<tr><td colspan="8" class="empty-message">Nenhuma venda/permuta registrada</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="9" class="empty-message">Nenhuma venda/permuta registrada</td></tr>`;
             return;
         }
         let html = '';
-        let cumProfit = 0, cumTax = 0;
+        let cumProfit = 0, cumTax = 0, cumNet = 0;
         salesHistory.forEach(s => {
             cumProfit += s.profit;
             cumTax += s.tax;
+            cumNet += s.netProfit;
             const profitClass = s.profit >= 0 ? 'profit-pos' : 'profit-neg';
-            const sign = s.profit >= 0 ? '+' : '-';
+            const netClass = s.netProfit >= 0 ? 'profit-pos' : 'profit-neg';
+            const signProfit = s.profit >= 0 ? '+' : '-';
+            const signNet = s.netProfit >= 0 ? '+' : '-';
             html += `<tr>
                 <td><strong>${escapeHtml(s.asset)}</strong></td>
                 <td>R$ ${formatBRL(s.sellPrice)}</td>
                 <td>${formatQty(s.quantity)}</td>
-                <td class="${profitClass}">${sign} R$ ${formatBRL(Math.abs(s.profit))}</td>
+                <td class="${profitClass}">${signProfit} R$ ${formatBRL(Math.abs(s.profit))}</td>
                 <td><span class="tax-badge">R$ ${formatBRL(s.tax)}</span></td>
+                <td class="${netClass}">${signNet} R$ ${formatBRL(Math.abs(s.netProfit))}</td>
                 <td>${s.roi>=0?'+':''}${s.roi.toFixed(2)}%</td>
                 <td style="font-size:0.7rem;">${s.date}</td>
                 <td><button class="delete-sale-btn" data-id="${s.id}" style="background:none; border:1px solid #475569; border-radius:30px; padding:4px 12px;">🗑️</button></td>
@@ -730,7 +754,10 @@
         });
         html += `<tr style="background:rgba(251,191,36,0.08);"><td colspan="3"><strong>📌 ACUMULADO</strong></td>
             <td class="${cumProfit>=0?'profit-pos':'profit-neg'}"><strong>${cumProfit>=0?'+':'-'} R$ ${formatBRL(Math.abs(cumProfit))}</strong></td>
-            <td><strong style="color:#FBBF24;">R$ ${formatBRL(cumTax)}</strong></td><td colspan="3"></td></tr>`;
+            <td><strong style="color:#FBBF24;">R$ ${formatBRL(cumTax)}</strong></td>
+            <td class="${cumNet>=0?'profit-pos':'profit-neg'}"><strong>${cumNet>=0?'+':'-'} R$ ${formatBRL(Math.abs(cumNet))}</strong></td>
+            <td colspan="3"></td>
+        </tr>`;
         tbody.innerHTML = html;
         document.querySelectorAll('.delete-sale-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -783,4 +810,4 @@
     init();
 </script>
 </body>
-</html>
+    </html>

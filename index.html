@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>OperaCrypto • Gestão Completa | Compra, Permuta, Lotes, Relatórios</title>
+    <title>OperaCrypto • Funções por Botões</title>
     <style>
         * {
             margin: 0;
@@ -20,13 +20,13 @@
         }
 
         .container {
-            max-width: 1480px;
+            max-width: 1280px;
             margin: 0 auto;
         }
 
         .hero {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
         }
 
         .hero h1 {
@@ -36,13 +36,64 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            letter-spacing: -0.3px;
         }
 
         .hero p {
             color: #94A3B8;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             margin-top: 6px;
+        }
+
+        /* Barra de botões (funções) */
+        .functions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 16px;
+        }
+
+        .func-btn {
+            background: #0F1729;
+            border: 1px solid #2D3A4E;
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #CBD5E1;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: none;
+            width: auto;
+        }
+
+        .func-btn.active {
+            background: #38BDF8;
+            border-color: #38BDF8;
+            color: #0B1120;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .func-btn:hover:not(.active) {
+            background: #1E293B;
+            border-color: #60A5FA;
+        }
+
+        /* Cards de cada função */
+        .function-card {
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .function-card.active-card {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
         }
 
         .glass-card {
@@ -52,8 +103,7 @@
             padding: 1.5rem;
             box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(71, 85, 105, 0.5);
-            margin-bottom: 1.8rem;
-            transition: all 0.2s;
+            margin-bottom: 0;
         }
 
         .form-group {
@@ -119,10 +169,9 @@
 
         button.swap-execute-btn {
             background: linear-gradient(95deg, #8B5CF6, #6D28D9);
-            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
             width: 100%;
             padding: 12px;
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
         button.danger-clear {
@@ -268,174 +317,185 @@
             background: #0F1729;
             border-radius: 1rem;
             padding: 1rem;
-            margin-bottom: 1rem;
+            margin-top: 1rem;
             border-left: 4px solid #38BDF8;
-        }
-
-        hr {
-            border-color: #2D3A50;
-            margin: 0.5rem 0 1rem;
         }
 
         @media (max-width: 700px) {
             body { padding: 16px; }
-            th, td { font-size: 0.7rem; padding-right: 4px; }
-            .stat-number { font-size: 1.1rem; }
+            .functions-bar { gap: 8px; }
+            .func-btn { padding: 6px 12px; font-size: 0.7rem; }
+            .stat-number { font-size: 1rem; }
         }
     </style>
 </head>
 <body>
 <div class="container">
     <div class="hero">
-        <h1>📊 OperaCrypto • Gestão Fiscal + Preço Médio</h1>
-        <p>Compre, venda ou permute criptos. Controle de lotes FIFO, imposto 15%, lucro líquido e relatório por ativo.</p>
-        <button class="danger-clear" id="clearAllDataBtn" style="margin-top: 16px;">🗑️ Reset completo</button>
+        <h1>🔘 OperaCrypto • Funções por Botões</h1>
+        <p>Clique nos botões abaixo para acessar cada funcionalidade: Compra, Permuta, Resumo, Lotes, Vendas e Relatório de Ativos</p>
+        <button class="danger-clear" id="clearAllDataBtn" style="margin-top: 12px;">🗑️ Reset completo</button>
     </div>
+
+    <!-- Botões de navegação (funções separadas) -->
+    <div class="functions-bar">
+        <button class="func-btn" data-func="compra">➕ 1. Nova Compra</button>
+        <button class="func-btn" data-func="permuta">🔄 2. Permuta</button>
+        <button class="func-btn" data-func="resumo">📈 3. Resumo Fiscal</button>
+        <button class="func-btn" data-func="lotes">📋 4. Lotes Ativos</button>
+        <button class="func-btn" data-func="vendas">📜 5. Relatório Vendas</button>
+        <button class="func-btn" data-func="relatorio">📊 6. Relatório Ativos (Preço Médio)</button>
+    </div>
+
+    <!-- ==================== CARDS DAS FUNÇÕES ==================== -->
 
     <!-- 1. NOVA COMPRA -->
-    <div class="glass-card">
-        <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">➕ 1. Nova compra (lote)</h2>
-        <div class="form-group">
-            <label>📌 Ativo</label>
-            <input type="text" id="asset" placeholder="Ex: BTC, ETH, SOL" autocomplete="off">
+    <div id="card-compra" class="function-card">
+        <div class="glass-card">
+            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">➕ Nova compra (lote)</h2>
+            <div class="form-group">
+                <label>📌 Ativo</label>
+                <input type="text" id="asset" placeholder="Ex: BTC, ETH, SOL" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>💰 Preço de custo (R$)</label>
+                <input type="number" id="buy-price" step="0.01" placeholder="0,00">
+            </div>
+            <div class="form-group">
+                <label>📦 Quantidade</label>
+                <input type="number" id="qty" step="any" placeholder="0.00000000">
+            </div>
+            <button id="buyBtn">✅ Criar lote de compra</button>
         </div>
-        <div class="form-group">
-            <label>💰 Preço de custo (R$)</label>
-            <input type="number" id="buy-price" step="0.01" placeholder="0,00">
-        </div>
-        <div class="form-group">
-            <label>📦 Quantidade</label>
-            <input type="number" id="qty" step="any" placeholder="0.00000000">
-        </div>
-        <button id="buyBtn">✅ Criar lote de compra</button>
     </div>
 
-    <!-- 2. PERMUTA (TROCA ENTRE ATIVOS) -->
-    <div class="glass-card">
-        <h2 style="font-size: 1.3rem; margin-bottom: 0.8rem;">🔄 2. Permuta (troca entre ativos)</h2>
-        <p style="font-size: 0.7rem; color:#6C86A3; margin-bottom: 1rem;">Venda um ativo (FIFO) e use o valor integral para comprar outro. O imposto é calculado sobre o lucro da venda, gerando lucro líquido real.</p>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-            <div>
-                <div class="form-group">
-                    <label>📤 Ativo de origem</label>
-                    <select id="swap-from-asset"></select>
+    <!-- 2. PERMUTA -->
+    <div id="card-permuta" class="function-card">
+        <div class="glass-card">
+            <h2 style="font-size: 1.3rem; margin-bottom: 0.8rem;">🔄 Permuta (troca entre ativos)</h2>
+            <p style="font-size: 0.7rem; color:#6C86A3; margin-bottom: 1rem;">Venda um ativo (FIFO) e use o valor integral para comprar outro. Imposto sobre lucro da venda.</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <div class="form-group">
+                        <label>📤 Ativo de origem</label>
+                        <select id="swap-from-asset"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>📉 Quantidade a permutar</label>
+                        <input type="number" id="swap-qty" step="any" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>💰 Preço de venda (R$ / unidade)</label>
+                        <input type="number" id="swap-sell-price" step="0.01" placeholder="Preço unitário">
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>📉 Quantidade a permutar</label>
-                    <input type="number" id="swap-qty" step="any" placeholder="0.00">
-                </div>
-                <div class="form-group">
-                    <label>💰 Preço de venda (R$ / unidade)</label>
-                    <input type="number" id="swap-sell-price" step="0.01" placeholder="Preço unitário">
+                <div>
+                    <div class="form-group">
+                        <label>📥 Ativo de destino</label>
+                        <input type="text" id="swap-to-asset" placeholder="Ex: ETH">
+                    </div>
+                    <div class="form-group">
+                        <label>💸 Preço de compra (R$ / unidade)</label>
+                        <input type="number" id="swap-buy-price" step="0.01" placeholder="Preço unitário">
+                    </div>
+                    <div id="swap-preview-area"></div>
                 </div>
             </div>
-            <div>
-                <div class="form-group">
-                    <label>📥 Ativo de destino</label>
-                    <input type="text" id="swap-to-asset" placeholder="Ex: ETH">
-                </div>
-                <div class="form-group">
-                    <label>💸 Preço de compra (R$ / unidade)</label>
-                    <input type="number" id="swap-buy-price" step="0.01" placeholder="Preço unitário">
-                </div>
-                <div class="form-group" id="swap-preview-area"></div>
-            </div>
+            <button id="executeSwapBtn" class="swap-execute-btn">🔄 Executar permuta</button>
+            <div id="swap-feedback" style="margin-top: 0.8rem; font-size: 0.75rem; color:#A5B4FC;"></div>
         </div>
-        <button id="executeSwapBtn" class="swap-execute-btn">🔄 Executar permuta</button>
-        <div id="swap-feedback" style="margin-top: 0.8rem; font-size: 0.75rem; color:#A5B4FC;"></div>
     </div>
 
     <!-- 3. RESUMO FISCAL COMPLETO -->
-    <div class="glass-card">
-        <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📈 3. Resumo fiscal completo</h2>
-        <div class="stats-flex">
-            <div class="stat-brick">
-                <h4>💵 Capital aplicado (aberto)</h4>
-                <div class="stat-number" id="total-invested">R$ 0,00</div>
-            </div>
-            <div class="stat-brick">
-                <h4>🏆 Lucro realizado bruto</h4>
-                <div class="stat-number" id="realized-profit">R$ 0,00</div>
-            </div>
-            <div class="stat-brick">
-                <h4>💰 Imposto devido (15%)</h4>
-                <div class="stat-number" id="total-tax-due">R$ 0,00</div>
-            </div>
-            <div class="stat-brick">
-                <h4>📊 Lucro líquido (após IR)</h4>
-                <div class="stat-number" id="net-profit">R$ 0,00</div>
-            </div>
-            <div class="stat-brick">
-                <h4>🔄 Vendas fechadas</h4>
-                <div class="stat-number" id="total-sales-count">0</div>
+    <div id="card-resumo" class="function-card">
+        <div class="glass-card">
+            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📈 Resumo fiscal completo</h2>
+            <div class="stats-flex">
+                <div class="stat-brick">
+                    <h4>💵 Capital aplicado (aberto)</h4>
+                    <div class="stat-number" id="total-invested">R$ 0,00</div>
+                </div>
+                <div class="stat-brick">
+                    <h4>🏆 Lucro realizado bruto</h4>
+                    <div class="stat-number" id="realized-profit">R$ 0,00</div>
+                </div>
+                <div class="stat-brick">
+                    <h4>💰 Imposto devido (15%)</h4>
+                    <div class="stat-number" id="total-tax-due">R$ 0,00</div>
+                </div>
+                <div class="stat-brick">
+                    <h4>📊 Lucro líquido (após IR)</h4>
+                    <div class="stat-number" id="net-profit">R$ 0,00</div>
+                </div>
+                <div class="stat-brick">
+                    <h4>🔄 Vendas fechadas</h4>
+                    <div class="stat-number" id="total-sales-count">0</div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- 4. LOTES ATIVOS (cada compra é um lote) -->
-    <div class="glass-card">
-        <h2 style="font-size: 1.3rem; margin-bottom: 0.5rem;">📋 4. Lotes ativos (cada compra é um lote)</h2>
-        <div class="table-wrapper">
-            <table id="lots-table">
-                <thead><tr><th>Ativo</th><th>Quantidade</th><th>Preço custo (R$)</th><th>Investido (R$)</th><th>Data compra</th><th>Ação</th>}</thead>
-                <tbody id="lots-body"></tbody>
-            </table>
+    <!-- 4. LOTES ATIVOS -->
+    <div id="card-lotes" class="function-card">
+        <div class="glass-card">
+            <h2 style="font-size: 1.3rem; margin-bottom: 0.5rem;">📋 Lotes ativos (cada compra é um lote)</h2>
+            <div class="table-wrapper">
+                <table id="lots-table">
+                    <thead><tr><th>Ativo</th><th>Quantidade</th><th>Preço custo (R$)</th><th>Investido (R$)</th><th>Data compra</th><th>Ação</th>}</thead>
+                    <tbody id="lots-body"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 
-    <!-- 5. RELATÓRIO DE VENDAS + PERMUTAS (lucro líquido destacado) -->
-    <div class="glass-card">
-        <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📜 5. Relatório de vendas + permutas (lucro líquido destacado)</h2>
-        <div class="table-wrapper">
-            <table id="history-table">
-                <thead>
-                    <tr><th>Ativo</th><th>Preço venda (R$)</th><th>Quantidade</th><th>Lucro bruto (R$)</th><th>Imposto (15%)</th><th>Lucro líquido (R$)</th><th>ROI</th><th>Data</th><th></th></tr>
-                </thead>
-                <tbody id="history-body"></tbody>
-            </table>
-        </div>
-        <div style="margin-top: 1rem; background: #0F1729; border-radius: 1rem; padding: 0.8rem; border-left: 4px solid #FBBF24;">
-            <small>📐 <strong>Lucro líquido</strong> = Lucro bruto − Imposto (15% apenas sobre lucro positivo). Prejuízos não geram imposto e são integralmente líquidos negativos.</small>
+    <!-- 5. RELATÓRIO DE VENDAS + PERMUTAS -->
+    <div id="card-vendas" class="function-card">
+        <div class="glass-card">
+            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📜 Relatório de vendas + permutas (lucro líquido destacado)</h2>
+            <div class="table-wrapper">
+                <table id="history-table">
+                    <thead><tr><th>Ativo</th><th>Preço venda (R$)</th><th>Quantidade</th><th>Lucro bruto (R$)</th><th>Imposto (15%)</th><th>Lucro líquido (R$)</th><th>ROI</th><th>Data</th><th></th></tr></thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+            </div>
+            <div style="margin-top: 1rem; background: #0F1729; border-radius: 1rem; padding: 0.8rem; border-left: 4px solid #FBBF24;">
+                <small>📐 <strong>Lucro líquido</strong> = Lucro bruto − Imposto (15% apenas sobre lucro positivo). Prejuízos não geram imposto.</small>
+            </div>
         </div>
     </div>
 
     <!-- 6. RELATÓRIO DE ATIVOS (PREÇO MÉDIO) -->
-    <div class="glass-card">
-        <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📊 6. Relatório de ativos (preço médio ponderado)</h2>
-        <p style="margin-bottom: 1.2rem; color: #A0B4D8;">Consolidação da carteira atual (lotes ativos) – preço médio, investimento total e percentual por ativo.</p>
-        <div class="table-wrapper">
-            <table id="report-summary-table">
-                <thead>
-                    <tr><th>Ativo</th><th>Quantidade total</th><th>Preço médio (R$)</th><th>Investimento total (R$)</th><th>% da carteira</th></tr>
-                </thead>
-                <tbody id="report-body">
-                    <tr><td colspan="5" class="empty-message">Carregando relatório...</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="report-highlight" style="margin-top: 1.5rem;">
-            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-                <div><strong>🏦 Valor total investido (carteira):</strong> <span id="report-total-invested-carteira">R$ 0,00</span></div>
-                <div><strong>📦 Total de unidades (soma):</strong> <span id="report-total-units">0</span></div>
-                <div><strong>⭐ Diversificação:</strong> <span id="report-asset-count">0</span> ativos diferentes</div>
+    <div id="card-relatorio" class="function-card">
+        <div class="glass-card">
+            <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📊 Relatório de ativos (preço médio ponderado)</h2>
+            <p style="margin-bottom: 1.2rem; color: #A0B4D8;">Consolidação da carteira atual – preço médio, investimento total e percentual por ativo.</p>
+            <div class="table-wrapper">
+                <table id="report-summary-table">
+                    <thead><tr><th>Ativo</th><th>Quantidade total</th><th>Preço médio (R$)</th><th>Investimento total (R$)</th><th>% da carteira</th></tr></thead>
+                    <tbody id="report-body"><tr><td colspan="5" class="empty-message">Carregando...</td></tr></tbody>
+                </table>
             </div>
-        </div>
-        <div style="background: #0A0F1C; border-radius: 1rem; padding: 0.8rem; margin-top: 0.5rem;">
-            <small>💡 <strong>Preço médio ponderado</strong> = (Soma do investimento por ativo) / (Quantidade total do ativo). Considera apenas lotes em carteira (não vendidos). Permutas geram novos lotes com o preço de compra informado.</small>
+            <div class="report-highlight">
+                <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                    <div><strong>🏦 Valor total investido:</strong> <span id="report-total-invested-carteira">R$ 0,00</span></div>
+                    <div><strong>📦 Total de unidades:</strong> <span id="report-total-units">0</span></div>
+                    <div><strong>⭐ Ativos diferentes:</strong> <span id="report-asset-count">0</span></div>
+                </div>
+            </div>
+            <small>💡 Preço médio = (Soma do investimento) / (Quantidade total). Apenas lotes em carteira.</small>
         </div>
     </div>
 </div>
 
 <script>
-    // ---------- CONFIGURAÇÃO FISCAL ----------
+    // ==================== MODELO E LÓGICA FISCAL (IDÊNTICA) ====================
     const TAX_RATE = 0.15;
     const STORAGE_LOTS = 'crypto_lots_tax_v3';
     const STORAGE_SALES = 'crypto_sales_tax_v3';
 
-    let purchaseLots = [];   // cada lote: { id, asset, qtyRemaining, price, totalInvested, createdAt }
-    let salesHistory = [];    // { id, asset, sellPrice, quantity, profit, tax, netProfit, roi, date, isSwap }
+    let purchaseLots = [];
+    let salesHistory = [];
 
-    // Helpers
     function formatBRL(v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     function formatQty(v) {
         if (v === 0) return '0';
@@ -472,7 +532,6 @@
         salesHistory.forEach(s => { if (s.netProfit === undefined) s.netProfit = s.profit - (s.tax || 0); });
     }
 
-    // Cálculos fiscais
     function calcTotalInvestedOpen() { return purchaseLots.reduce((acc, l) => acc + (l.price * l.qtyRemaining), 0); }
     function calcRealizedProfit() { return salesHistory.reduce((acc, s) => acc + s.profit, 0); }
     function calcTotalTaxDue() { return salesHistory.reduce((acc, s) => acc + (s.tax || 0), 0); }
@@ -492,7 +551,7 @@
         document.getElementById('total-sales-count').innerHTML = salesHistory.length;
     }
 
-    // VENDA FIFO PARA UM ATIVO (usado em vendas e permutas)
+    // VENDA FIFO (genérico)
     function sellFromAssetFIFO(asset, qtyToSell, sellPricePerUnit, isSwapOperation = true) {
         if (qtyToSell <= 0) return { success: false, revenue: 0, message: "Quantidade inválida" };
         let remainingQty = qtyToSell;
@@ -500,7 +559,6 @@
         const assetLots = purchaseLots.filter(l => l.asset === asset).sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt));
         let totalAvailable = assetLots.reduce((sum, l) => sum + l.qtyRemaining, 0);
         if (totalAvailable < qtyToSell - 0.00000001) return { success: false, revenue: 0, message: `Saldo insuficiente de ${asset}. Disponível: ${formatQty(totalAvailable)}` };
-
         const soldRecords = [];
         for (let lot of assetLots) {
             if (remainingQty <= 0.00000001) break;
@@ -512,65 +570,36 @@
             const tax = profit > 0 ? profit * TAX_RATE : 0;
             const netProfit = profit - tax;
             const roi = costBasis > 0 ? (profit / costBasis) * 100 : 0;
-
-            // atualizar lote
             lot.qtyRemaining -= sellFromLot;
             if (lot.qtyRemaining < 0.00000001) {
                 const idx = purchaseLots.findIndex(l => l.id === lot.id);
                 if (idx !== -1) purchaseLots.splice(idx, 1);
-            } else {
-                lot.totalInvested = lot.price * lot.qtyRemaining;
-            }
-
-            const saleRecord = {
-                id: Date.now() + Math.random() * 10000 + soldRecords.length,
-                asset: asset,
-                sellPrice: sellPricePerUnit,
-                quantity: sellFromLot,
-                profit: profit,
-                tax: tax,
-                netProfit: netProfit,
-                roi: roi,
-                date: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
-                isSwap: isSwapOperation,
-            };
+            } else { lot.totalInvested = lot.price * lot.qtyRemaining; }
+            const saleRecord = { id: Date.now() + Math.random() * 10000 + soldRecords.length, asset, sellPrice: sellPricePerUnit, quantity: sellFromLot, profit, tax, netProfit, roi, date: new Date().toLocaleString('pt-BR'), isSwap: isSwapOperation };
             salesHistory.unshift(saleRecord);
             soldRecords.push(saleRecord);
             totalRevenue += revenue;
             remainingQty -= sellFromLot;
         }
-        if (remainingQty > 0.00000001) return { success: false, revenue: 0, message: "Erro FIFO: quantidade residual" };
+        if (remainingQty > 0.00000001) return { success: false, revenue: 0, message: "Erro FIFO residual" };
         return { success: true, revenue: totalRevenue, records: soldRecords };
     }
 
-    function createDestinationLot(asset, price, quantity, swapRef = null) {
+    function createDestinationLot(asset, price, quantity) {
         if (quantity <= 0 || price <= 0) return null;
-        const newLot = {
-            id: Date.now() + Math.random() * 10000,
-            asset: asset.toUpperCase(),
-            qtyRemaining: quantity,
-            price: price,
-            totalInvested: price * quantity,
-            createdAt: new Date().toISOString(),
-            swapOrigin: swapRef
-        };
+        const newLot = { id: Date.now() + Math.random() * 10000, asset: asset.toUpperCase(), qtyRemaining: quantity, price, totalInvested: price * quantity, createdAt: new Date().toISOString() };
         purchaseLots.push(newLot);
         return newLot;
     }
 
+    // Atualiza dropdown da permuta
     function updateSwapAssetDropdown() {
         const select = document.getElementById('swap-from-asset');
         const assetsMap = new Map();
-        purchaseLots.forEach(lot => {
-            const existing = assetsMap.get(lot.asset) || 0;
-            assetsMap.set(lot.asset, existing + lot.qtyRemaining);
-        });
+        purchaseLots.forEach(lot => { assetsMap.set(lot.asset, (assetsMap.get(lot.asset) || 0) + lot.qtyRemaining); });
         const sortedAssets = Array.from(assetsMap.keys()).sort();
         select.innerHTML = '<option value="">-- Selecione --</option>';
-        sortedAssets.forEach(asset => {
-            const totalQty = assetsMap.get(asset);
-            select.innerHTML += `<option value="${asset}">${asset} (${formatQty(totalQty)} disponível)</option>`;
-        });
+        sortedAssets.forEach(asset => { select.innerHTML += `<option value="${asset}">${asset} (${formatQty(assetsMap.get(asset))} disponível)</option>`; });
         attachSwapPreview();
     }
 
@@ -581,170 +610,103 @@
         const toAssetInput = document.getElementById('swap-to-asset');
         const buyPriceInput = document.getElementById('swap-buy-price');
         const previewDiv = document.getElementById('swap-preview-area');
-        function updatePreview() {
-            const asset = fromAsset.value;
-            let qty = parseFloat(qtyInput.value);
-            const sellPrice = parseFloat(sellPriceInput.value);
-            const toAsset = toAssetInput.value.trim().toUpperCase();
-            const buyPrice = parseFloat(buyPriceInput.value);
+        const update = () => {
+            const asset = fromAsset.value, qty = parseFloat(qtyInput.value), sellPrice = parseFloat(sellPriceInput.value);
+            const toAsset = toAssetInput.value.trim().toUpperCase(), buyPrice = parseFloat(buyPriceInput.value);
             if (!asset || isNaN(qty) || qty <= 0 || isNaN(sellPrice) || sellPrice <= 0 || !toAsset || isNaN(buyPrice) || buyPrice <= 0) {
                 previewDiv.innerHTML = '<div class="swap-preview" style="color:#6C86A3;">👈 Preencha todos os campos para prévia</div>';
                 return;
             }
-            let totalAvailable = 0;
-            purchaseLots.filter(l => l.asset === asset).forEach(l => totalAvailable += l.qtyRemaining);
-            if (qty > totalAvailable + 0.00000001) {
-                previewDiv.innerHTML = `<div class="swap-preview" style="color:#F87171;">❌ Saldo insuficiente de ${asset}. Disponível: ${formatQty(totalAvailable)}</div>`;
-                return;
-            }
+            let totalAvailable = purchaseLots.filter(l => l.asset === asset).reduce((s,l) => s + l.qtyRemaining, 0);
+            if (qty > totalAvailable + 0.00000001) { previewDiv.innerHTML = `<div class="swap-preview" style="color:#F87171;">❌ Saldo insuficiente de ${asset}</div>`; return; }
             const revenue = qty * sellPrice;
             const destQty = revenue / buyPrice;
-            previewDiv.innerHTML = `<div class="swap-preview">📊 <strong>Prévia da permuta</strong><br>🔄 Venda: ${formatQty(qty)} ${asset} @ R$ ${formatBRL(sellPrice)} = <strong>R$ ${formatBRL(revenue)}</strong><br>➡️ Compra: ~${formatQty(destQty)} ${toAsset} @ R$ ${formatBRL(buyPrice)}<br>💡 Imposto será 15% sobre o lucro da venda.</div>`;
-        }
-        fromAsset.addEventListener('change', updatePreview);
-        qtyInput.addEventListener('input', updatePreview);
-        sellPriceInput.addEventListener('input', updatePreview);
-        toAssetInput.addEventListener('input', updatePreview);
-        buyPriceInput.addEventListener('input', updatePreview);
-        updatePreview();
+            previewDiv.innerHTML = `<div class="swap-preview">📊 Prévia: Venda ${formatQty(qty)} ${asset} @ R$ ${formatBRL(sellPrice)} → R$ ${formatBRL(revenue)}<br>➡️ Compra ~${formatQty(destQty)} ${toAsset} @ R$ ${formatBRL(buyPrice)}</div>`;
+        };
+        fromAsset.addEventListener('change', update); qtyInput.addEventListener('input', update); sellPriceInput.addEventListener('input', update);
+        toAssetInput.addEventListener('input', update); buyPriceInput.addEventListener('input', update);
+        update();
     }
 
     async function executeSwap() {
         const fromAsset = document.getElementById('swap-from-asset').value;
-        const qtyRaw = document.getElementById('swap-qty').value;
-        const sellPriceRaw = document.getElementById('swap-sell-price').value;
-        const toAssetRaw = document.getElementById('swap-to-asset').value;
-        const buyPriceRaw = document.getElementById('swap-buy-price').value;
-        if (!fromAsset) { showMessage("Selecione o ativo de origem", true); return; }
-        const qty = parseFloat(qtyRaw);
-        const sellPrice = parseFloat(sellPriceRaw);
-        const toAsset = toAssetRaw.trim().toUpperCase();
-        const buyPrice = parseFloat(buyPriceRaw);
-        if (isNaN(qty) || qty <= 0) { showMessage("Quantidade a permutar inválida", true); return; }
-        if (isNaN(sellPrice) || sellPrice <= 0) { showMessage("Preço de venda inválido", true); return; }
-        if (!toAsset) { showMessage("Informe o ativo de destino", true); return; }
-        if (isNaN(buyPrice) || buyPrice <= 0) { showMessage("Preço de compra do destino inválido", true); return; }
-
-        let totalAvailable = 0;
-        purchaseLots.filter(l => l.asset === fromAsset).forEach(l => totalAvailable += l.qtyRemaining);
-        if (totalAvailable < qty - 0.00000001) { showMessage(`Saldo insuficiente de ${fromAsset}. Disponível: ${formatQty(totalAvailable)}`, true); return; }
-
-        const destQtyEstimate = (qty * sellPrice) / buyPrice;
-        if (!confirm(`Confirmar permuta de ${formatQty(qty)} ${fromAsset} por ~${formatQty(destQtyEstimate)} ${toAsset}?\nA venda será FIFO, gerando imposto sobre lucro.`)) return;
-
+        const qty = parseFloat(document.getElementById('swap-qty').value);
+        const sellPrice = parseFloat(document.getElementById('swap-sell-price').value);
+        const toAsset = document.getElementById('swap-to-asset').value.trim().toUpperCase();
+        const buyPrice = parseFloat(document.getElementById('swap-buy-price').value);
+        if (!fromAsset || isNaN(qty) || qty<=0 || isNaN(sellPrice) || sellPrice<=0 || !toAsset || isNaN(buyPrice) || buyPrice<=0) { showMessage("Preencha todos os campos corretamente", true); return; }
+        let totalAvailable = purchaseLots.filter(l => l.asset === fromAsset).reduce((s,l) => s + l.qtyRemaining, 0);
+        if (totalAvailable < qty - 0.00000001) { showMessage(`Saldo insuficiente de ${fromAsset}`, true); return; }
+        if (!confirm(`Confirmar permuta de ${formatQty(qty)} ${fromAsset} por ~${formatQty((qty*sellPrice)/buyPrice)} ${toAsset}?`)) return;
         const sellResult = sellFromAssetFIFO(fromAsset, qty, sellPrice, true);
-        if (!sellResult.success) { showMessage(`Erro na venda: ${sellResult.message}`, true); return; }
-        const totalRevenue = sellResult.revenue;
-        const destQuantity = totalRevenue / buyPrice;
-        if (destQuantity <= 0.00000001) { showMessage(`Valor insuficiente para comprar qualquer quantidade de ${toAsset}`, true); return; }
+        if (!sellResult.success) { showMessage(`Erro: ${sellResult.message}`, true); return; }
+        const destQuantity = sellResult.revenue / buyPrice;
+        if (destQuantity <= 0.00000001) { showMessage("Valor insuficiente para comprar quantidade mínima", true); return; }
         createDestinationLot(toAsset, buyPrice, destQuantity);
         persist();
         renderAll();
-        const totalTaxGenerated = sellResult.records.reduce((acc, r) => acc + r.tax, 0);
-        showMessage(`✅ Permuta concluída: ${formatQty(qty)} ${fromAsset} → ${formatQty(destQuantity)} ${toAsset}. Imposto total: R$ ${formatBRL(totalTaxGenerated)}.`);
-        document.getElementById('swap-qty').value = '';
-        document.getElementById('swap-sell-price').value = '';
-        document.getElementById('swap-buy-price').value = '';
-        document.getElementById('swap-to-asset').value = '';
+        const totalTax = sellResult.records.reduce((a,r)=>a+r.tax,0);
+        showMessage(`✅ Permuta: ${formatQty(qty)} ${fromAsset} → ${formatQty(destQuantity)} ${toAsset}. Imposto: R$ ${formatBRL(totalTax)}`);
+        document.getElementById('swap-qty').value = ''; document.getElementById('swap-sell-price').value = ''; document.getElementById('swap-buy-price').value = ''; document.getElementById('swap-to-asset').value = '';
         updateSwapAssetDropdown();
     }
 
-    // Venda direta de um lote específico
     async function sellLotHandler(e) {
         const lotId = Number(e.currentTarget.getAttribute('data-id'));
         const lot = purchaseLots.find(l => l.id === lotId);
         if (!lot) return;
-        const sellPriceRaw = prompt(`💵 Vender ${lot.asset} (lote de ${formatQty(lot.qtyRemaining)} unidades)\nPreço de venda por unidade (R$):`);
-        if (!sellPriceRaw) return;
-        let sellPrice = parseFloat(sellPriceRaw.replace(',', '.'));
-        if (isNaN(sellPrice) || sellPrice <= 0) { showMessage("Preço inválido", true); return; }
+        let sellPrice = parseFloat(prompt(`Preço de venda por ${lot.asset} (R$):`));
+        if (isNaN(sellPrice) || sellPrice <= 0) return;
         let sellQty = parseFloat(prompt(`Quantidade (máx ${formatQty(lot.qtyRemaining)}):`, lot.qtyRemaining));
-        if (isNaN(sellQty) || sellQty <= 0 || sellQty > lot.qtyRemaining + 0.00000001) { showMessage("Quantidade inválida", true); return; }
+        if (isNaN(sellQty) || sellQty <= 0 || sellQty > lot.qtyRemaining + 0.00000001) return;
         sellQty = Math.min(sellQty, lot.qtyRemaining);
-        const costBasis = lot.price * sellQty;
+        const cost = lot.price * sellQty;
         const revenue = sellPrice * sellQty;
-        const profit = revenue - costBasis;
+        const profit = revenue - cost;
         const tax = profit > 0 ? profit * TAX_RATE : 0;
         const netProfit = profit - tax;
-        const roi = costBasis > 0 ? (profit / costBasis) * 100 : 0;
-        const newRemaining = lot.qtyRemaining - sellQty;
-        if (newRemaining < 0.00000001) {
-            const idx = purchaseLots.findIndex(l => l.id === lotId);
-            if (idx !== -1) purchaseLots.splice(idx, 1);
-        } else {
-            lot.qtyRemaining = newRemaining;
-            lot.totalInvested = lot.price * newRemaining;
-        }
-        const saleRecord = {
-            id: Date.now(), asset: lot.asset, sellPrice, quantity: sellQty,
-            profit, tax, netProfit, roi, date: new Date().toLocaleString('pt-BR'), isSwap: false
-        };
-        salesHistory.unshift(saleRecord);
-        persist();
-        renderAll();
-        showMessage(`Venda: ${formatQty(sellQty)} ${lot.asset} | Lucro bruto R$ ${formatBRL(profit)} | Imposto R$ ${formatBRL(tax)} | Lucro líquido R$ ${formatBRL(netProfit)}`);
-    }
-
-    // Relatório de preço médio
-    function renderPortfolioReport() {
-        const summary = new Map(); // asset -> { qty, totalInvested }
-        purchaseLots.forEach(lot => {
-            const current = summary.get(lot.asset) || { qty: 0, totalInvested: 0 };
-            current.qty += lot.qtyRemaining;
-            current.totalInvested += lot.price * lot.qtyRemaining;
-            summary.set(lot.asset, current);
-        });
-        const tbody = document.getElementById('report-body');
-        if (summary.size === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" class="empty-message">📭 Nenhum ativo em carteira. Adicione compras ou realize permutas.</td></tr>`;
-            document.getElementById('report-total-invested-carteira').innerHTML = 'R$ 0,00';
-            document.getElementById('report-total-units').innerHTML = '0';
-            document.getElementById('report-asset-count').innerHTML = '0';
-            return;
-        }
-        let totalPortfolio = 0;
-        let totalUnitsAll = 0;
-        const rows = [];
-        for (let [asset, data] of summary.entries()) {
-            const avgPrice = data.totalInvested / data.qty;
-            totalPortfolio += data.totalInvested;
-            totalUnitsAll += data.qty;
-            rows.push({ asset, qty: data.qty, avgPrice, totalInvested: data.totalInvested });
-        }
-        rows.sort((a,b) => a.asset.localeCompare(b.asset));
-        let html = '';
-        for (let row of rows) {
-            const percent = (row.totalInvested / totalPortfolio) * 100;
-            html += `<tr><td><span class="asset-badge">${escapeHtml(row.asset)}</span></td><td>${formatQty(row.qty)}</td><td>R$ ${formatBRL(row.avgPrice)}</td><td>R$ ${formatBRL(row.totalInvested)}</td><td>${percent.toFixed(2)}%</td></tr>`;
-        }
-        tbody.innerHTML = html;
-        document.getElementById('report-total-invested-carteira').innerHTML = `R$ ${formatBRL(totalPortfolio)}`;
-        document.getElementById('report-total-units').innerHTML = formatQty(totalUnitsAll);
-        document.getElementById('report-asset-count').innerHTML = summary.size;
+        const roi = cost > 0 ? (profit / cost) * 100 : 0;
+        lot.qtyRemaining -= sellQty;
+        if (lot.qtyRemaining < 0.00000001) { const idx = purchaseLots.findIndex(l => l.id === lotId); if (idx !== -1) purchaseLots.splice(idx,1); }
+        else { lot.totalInvested = lot.price * lot.qtyRemaining; }
+        salesHistory.unshift({ id: Date.now(), asset: lot.asset, sellPrice, quantity: sellQty, profit, tax, netProfit, roi, date: new Date().toLocaleString('pt-BR'), isSwap: false });
+        persist(); renderAll();
+        showMessage(`Venda: ${formatQty(sellQty)} ${lot.asset} | Lucro líquido R$ ${formatBRL(netProfit)}`);
     }
 
     function renderLotsTable() {
         const tbody = document.getElementById('lots-body');
-        if (!purchaseLots.length) { tbody.innerHTML = `<tr><td colspan="6" class="empty-message">✨ Nenhum lote ativo. Crie compras ou realize permutas.</td></tr>`; return; }
+        if (!purchaseLots.length) { tbody.innerHTML = `<tr><td colspan="6" class="empty-message">Nenhum lote ativo</td></tr>`; return; }
         let html = '';
-        purchaseLots.forEach(lot => {
-            html += `<tr><td><span class="asset-badge">${escapeHtml(lot.asset)}</span></td><td>${formatQty(lot.qtyRemaining)}</td><td>R$ ${formatBRL(lot.price)}</td><td>R$ ${formatBRL(lot.price * lot.qtyRemaining)}</td><td class="lot-date">${lot.createdAt ? new Date(lot.createdAt).toLocaleString('pt-BR') : '--'}</td><td><button class="sell-lot-btn" data-id="${lot.id}">💰 Vender</button></td></tr>`;
-        });
+        purchaseLots.forEach(lot => { html += `<tr><td><span class="asset-badge">${escapeHtml(lot.asset)}</span></td><td>${formatQty(lot.qtyRemaining)}</td><td>R$ ${formatBRL(lot.price)}</td><td>R$ ${formatBRL(lot.price*lot.qtyRemaining)}</td><td class="lot-date">${lot.createdAt ? new Date(lot.createdAt).toLocaleString('pt-BR') : '--'}</td><td><button class="sell-lot-btn" data-id="${lot.id}">💰 Vender</button></td></tr>`; });
         tbody.innerHTML = html;
         document.querySelectorAll('.sell-lot-btn').forEach(btn => { btn.removeEventListener('click', sellLotHandler); btn.addEventListener('click', sellLotHandler); });
     }
 
     function renderHistoryTable() {
         const tbody = document.getElementById('history-body');
-        if (!salesHistory.length) { tbody.innerHTML = `<tr><td colspan="9" class="empty-message">Nenhuma venda/permuta registrada</td></tr>`; return; }
+        if (!salesHistory.length) { tbody.innerHTML = `<tr><td colspan="9" class="empty-message">Nenhuma venda/permuta</td></tr>`; return; }
         let html = '';
-        salesHistory.forEach(s => {
-            const profitClass = s.profit >= 0 ? 'profit-pos' : 'profit-neg';
-            const netClass = s.netProfit >= 0 ? 'profit-pos' : 'profit-neg';
-            html += `<tr><td><strong>${escapeHtml(s.asset)}</strong></td><td>R$ ${formatBRL(s.sellPrice)}</td><td>${formatQty(s.quantity)}</td><td class="${profitClass}">${s.profit>=0?'+':'-'} R$ ${formatBRL(Math.abs(s.profit))}</td><td><span class="tax-badge">R$ ${formatBRL(s.tax)}</span></td><td class="${netClass}">${s.netProfit>=0?'+':'-'} R$ ${formatBRL(Math.abs(s.netProfit))}</td><td>${s.roi>=0?'+':''}${s.roi.toFixed(2)}%</td><td style="font-size:0.7rem;">${s.date}</td><td><button class="delete-sale-btn" data-id="${s.id}" style="background:none; border:1px solid #475569; border-radius:30px; padding:4px 12px;">🗑️</button></td></tr>`;
-        });
+        salesHistory.forEach(s => { html += `<tr><td><strong>${escapeHtml(s.asset)}</strong></td><td>R$ ${formatBRL(s.sellPrice)}</td><td>${formatQty(s.quantity)}</td><td class="${s.profit>=0?'profit-pos':'profit-neg'}">${s.profit>=0?'+':'-'} R$ ${formatBRL(Math.abs(s.profit))}</td><td><span class="tax-badge">R$ ${formatBRL(s.tax)}</span></td><td class="${s.netProfit>=0?'profit-pos':'profit-neg'}">${s.netProfit>=0?'+':'-'} R$ ${formatBRL(Math.abs(s.netProfit))}</td><td>${s.roi>=0?'+':''}${s.roi.toFixed(2)}%</td><td style="font-size:0.7rem;">${s.date}</td><td><button class="delete-sale-btn" data-id="${s.id}" style="background:none; border:1px solid #475569; border-radius:30px; padding:4px 12px;">🗑️</button></td></tr>`; });
         tbody.innerHTML = html;
-        document.querySelectorAll('.delete-sale-btn').forEach(btn => btn.addEventListener('click', (e) => { const id = Number(btn.getAttribute('data-id')); if(confirm("Remover esta venda do histórico?")){ salesHistory = salesHistory.filter(s => s.id !== id); persist(); renderAll(); } }));
+        document.querySelectorAll('.delete-sale-btn').forEach(btn => btn.addEventListener('click', (e) => { const id = Number(btn.getAttribute('data-id')); if(confirm("Remover venda?")){ salesHistory = salesHistory.filter(s => s.id !== id); persist(); renderAll(); } }));
+    }
+
+    function renderPortfolioReport() {
+        const summary = new Map();
+        purchaseLots.forEach(lot => { const curr = summary.get(lot.asset) || { qty:0, totalInvested:0 }; curr.qty += lot.qtyRemaining; curr.totalInvested += lot.price * lot.qtyRemaining; summary.set(lot.asset, curr); });
+        const tbody = document.getElementById('report-body');
+        if (summary.size === 0) { tbody.innerHTML = `<tr><td colspan="5" class="empty-message">Nenhum ativo em carteira</td></tr>`; document.getElementById('report-total-invested-carteira').innerHTML = 'R$ 0,00'; document.getElementById('report-total-units').innerHTML = '0'; document.getElementById('report-asset-count').innerHTML = '0'; return; }
+        let totalPortfolio = 0, totalUnits = 0;
+        let rows = [];
+        for (let [asset, data] of summary.entries()) { const avg = data.totalInvested / data.qty; totalPortfolio += data.totalInvested; totalUnits += data.qty; rows.push({ asset, qty: data.qty, avgPrice: avg, totalInvested: data.totalInvested }); }
+        rows.sort((a,b)=>a.asset.localeCompare(b.asset));
+        let html = '';
+        for (let r of rows) { const percent = (r.totalInvested / totalPortfolio) * 100; html += `<tr><td><span class="asset-badge">${escapeHtml(r.asset)}</span></td><td>${formatQty(r.qty)}</td><td>R$ ${formatBRL(r.avgPrice)}</td><td>R$ ${formatBRL(r.totalInvested)}</td><td>${percent.toFixed(2)}%</td></tr>`; }
+        tbody.innerHTML = html;
+        document.getElementById('report-total-invested-carteira').innerHTML = `R$ ${formatBRL(totalPortfolio)}`;
+        document.getElementById('report-total-units').innerHTML = formatQty(totalUnits);
+        document.getElementById('report-asset-count').innerHTML = summary.size;
     }
 
     function createPurchaseLot() {
@@ -754,14 +716,39 @@
         let qty = parseFloat(document.getElementById('qty').value);
         if (isNaN(price) || price <= 0 || isNaN(qty) || qty <= 0) { showMessage("Preço/quantidade inválidos", true); return; }
         qty = parseFloat(qty.toFixed(10));
-        const newLot = { id: Date.now() + Math.random()*10000, asset, qtyRemaining: qty, price, totalInvested: price * qty, createdAt: new Date().toISOString() };
-        purchaseLots.push(newLot);
+        purchaseLots.push({ id: Date.now() + Math.random()*10000, asset, qtyRemaining: qty, price, totalInvested: price * qty, createdAt: new Date().toISOString() });
         persist(); renderAll();
         document.getElementById('asset').value = ''; document.getElementById('buy-price').value = ''; document.getElementById('qty').value = '';
         showMessage(`Lote criado: ${formatQty(qty)} ${asset} @ R$ ${formatBRL(price)}`);
     }
 
-    function resetAll() { if(confirm("Apagar todos os dados?")) { purchaseLots = []; salesHistory = []; persist(); renderAll(); showMessage("Reset completo"); } }
+    function resetAll() { if(confirm("Reset completo?")) { purchaseLots = []; salesHistory = []; persist(); renderAll(); showMessage("Dados limpos"); } }
+
+    // Navegação por botões (separar funções)
+    function initNavigation() {
+        const btns = document.querySelectorAll('.func-btn');
+        const cards = {
+            compra: document.getElementById('card-compra'),
+            permuta: document.getElementById('card-permuta'),
+            resumo: document.getElementById('card-resumo'),
+            lotes: document.getElementById('card-lotes'),
+            vendas: document.getElementById('card-vendas'),
+            relatorio: document.getElementById('card-relatorio')
+        };
+        function showCard(cardId) {
+            Object.values(cards).forEach(card => { if(card) card.classList.remove('active-card'); });
+            if(cards[cardId]) cards[cardId].classList.add('active-card');
+            btns.forEach(btn => { btn.classList.remove('active'); if(btn.getAttribute('data-func') === cardId) btn.classList.add('active'); });
+            // Atualiza dados sensíveis ao abrir
+            if(cardId === 'lotes') renderLotsTable();
+            if(cardId === 'vendas') renderHistoryTable();
+            if(cardId === 'relatorio') renderPortfolioReport();
+            if(cardId === 'resumo') updateStats();
+            if(cardId === 'permuta') updateSwapAssetDropdown();
+        }
+        btns.forEach(btn => { btn.addEventListener('click', () => { showCard(btn.getAttribute('data-func')); }); });
+        showCard('compra'); // padrão
+    }
 
     function renderAll() {
         updateSwapAssetDropdown();
@@ -774,6 +761,7 @@
     function init() {
         loadFromStorage();
         renderAll();
+        initNavigation();
         document.getElementById('buyBtn').addEventListener('click', createPurchaseLot);
         document.getElementById('clearAllDataBtn').addEventListener('click', resetAll);
         document.getElementById('executeSwapBtn').addEventListener('click', executeSwap);
@@ -782,8 +770,8 @@
         priceF.addEventListener('keypress', e => { if(e.key==='Enter') qtyF.focus(); });
         qtyF.addEventListener('keypress', e => { if(e.key==='Enter') createPurchaseLot(); });
     }
-    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m]; }); }
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;' }[m])); }
     init();
 </script>
 </body>
-                    </html>
+    </html>
